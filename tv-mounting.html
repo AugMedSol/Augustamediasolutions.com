@@ -309,7 +309,7 @@
         </div>
       </div>
       <div class="size-row">
-        <div class="size-info"><span class="size-name">55"–86"</span><span class="size-price">$250 each</span></div>
+        <div class="size-info"><span class="size-name">51"–86"</span><span class="size-price">$250 each</span></div>
         <div class="size-counter">
           <button class="size-btn" data-size="large" data-dir="dec">−</button>
           <span class="size-val" id="qty-large">0</span>
@@ -317,7 +317,7 @@
         </div>
       </div>
       <div class="size-row">
-        <div class="size-info"><span class="size-name">85"+ / Commercial</span><span class="size-price">$250+ each</span></div>
+        <div class="size-info"><span class="size-name">Over 86" / Commercial</span><span class="size-price">$250+ each</span></div>
         <div class="size-counter">
           <button class="size-btn" data-size="xlarge" data-dir="dec">−</button>
           <span class="size-val" id="qty-xlarge">0</span>
@@ -370,7 +370,7 @@
       <h2 class="step-title">Any add-ons?</h2>
       <p class="step-hint">Select all that apply</p>
       <div class="size-row">
-        <div class="size-info"><span class="size-name">🔌 Cable concealment (cord covers &amp; raceways)</span><span class="size-price">+$45 per TV</span></div>
+        <div class="size-info"><span class="size-name">🔌 External cable management (cord covers &amp; raceways)</span><span class="size-price">+$45 per TV</span></div>
         <div class="size-counter">
           <button class="size-btn" data-size="cableConceal" data-dir="dec">−</button>
           <span class="size-val" id="qty-cableConceal">0</span>
@@ -760,8 +760,8 @@
 
   // ── Pricing ──────────────────────────────────────────────
   const PRICING = {
-    baseSmall: 150,   // Under 40" and 40–55"
-    baseLarge: 250,   // 55–75", 75–85", 85"+
+    baseSmall: 150,   // 50" or less
+    baseLarge: 250,   // 51"–86" (over 86" / commercial quoted separately)
     tilting:   57.50,
     fullMotion: 57.50,
     cableConceal: 45,
@@ -783,12 +783,12 @@
     if (tvQty.large > 0) {
       const lineTotal = PRICING.baseLarge * tvQty.large;
       total += lineTotal;
-      lines.push(`${tvQty.large > 1 ? tvQty.large + ' × ' : ''}55"–86" — $${lineTotal.toFixed(2)}`);
+      lines.push(`${tvQty.large > 1 ? tvQty.large + ' × ' : ''}51"–86" — $${lineTotal.toFixed(2)}`);
     }
     if (tvQty.xlarge > 0) {
       const lineTotal = PRICING.baseLarge * tvQty.xlarge;
       total += lineTotal;
-      lines.push(`${tvQty.xlarge > 1 ? tvQty.xlarge + ' × ' : ''}85"+ / Commercial — $${lineTotal.toFixed(2)}`);
+      lines.push(`${tvQty.xlarge > 1 ? tvQty.xlarge + ' × ' : ''}Over 86" / Commercial — $${lineTotal.toFixed(2)}`);
     }
 
     // Mount types — price per quantity selected
@@ -847,8 +847,8 @@
     const ref = document.getElementById('referredBy');
     return heard && heard.value === 'Friend referral' && ref ? ref.value.trim() : '';
   }
-  // Black Friday: 50% off labor for each 50"-or-less / 55"–86" TV paired with one of our mounts.
-  // Larger labor gets the discount first. 85"+ / commercial excluded.
+  // Black Friday: 50% off labor for each 50"-or-less / 51"–86" TV paired with one of our mounts.
+  // Larger labor gets the discount first. Over 86" / commercial excluded.
   function bfTVCount() {
     if (!(window.AMS_BF && window.AMS_BF.active)) return 0;
     const ourMounts = mountQty.mountTilting + mountQty.mountFullMotion;
