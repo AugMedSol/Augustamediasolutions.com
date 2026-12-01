@@ -227,8 +227,6 @@
   }
 
   
-  .bf-note { background: #fff7e8; border: 2px solid #E8A33D; padding: 12px 14px; margin-bottom: 14px; font-family: sans-serif; font-size: 13px; color: #444; line-height: 1.5; }
-  .bf-note strong { color: #1a1a1a; }
   select.field-select {
     width: 100%; padding: 10px 14px; border: 2px solid #e0e0e0; background: #fff;
     font-size: 15px; font-family: sans-serif; margin-bottom: 20px; border-radius: 0;
@@ -251,7 +249,6 @@
   gtag('js', new Date());
   gtag('config', 'AW-10895429405');
 </script>
-<script src="bf-promo.js"></script>
 </head>
 <body>
 
@@ -259,7 +256,6 @@
   <a href="index.html" class="nav-logo"><img src="images/ams-mark-black-nav.png" alt="" height="20" style="vertical-align:-4px;margin-right:7px;"/>Augusta <span>Media</span> Solutions</a>
   <a href="index.html" class="nav-back">Back to Home</a>
 </nav>
-<div id="bf-banner" data-href="#quote" hidden></div>
 
 <div class="page-header">
   <h1>TV Mounting Quote</h1>
@@ -331,7 +327,6 @@
       <h2 class="step-title">Installation preferences</h2>
       <label class="field-label">Mount Type &amp; Quantities</label>
       <p class="step-hint">Add quantities for each mount type needed</p>
-      <div class="bf-note" id="bfMountNote" hidden><strong>Black Friday:</strong> choose our tilting or full-motion mount and get 50% off mounting labor on that TV. Book by Nov 30, installed by Dec 31.</div>
       <div class="size-row">
         <div class="size-info"><span class="size-name">Tilting</span><span class="size-price">+$57.50 each</span></div>
         <div class="size-counter">
@@ -854,23 +849,16 @@
       lines.push(`Soundbar Mounting${addonQty.soundbar > 1 ? ' ×' + addonQty.soundbar : ''} — $${lineTotal.toFixed(2)}`);
     }
 
-    // Discounts — Black Friday and military don't combine; apply whichever saves more
-    const bfSavings = calcBlackFriday();
+    // Military discount
     const milSavings = state.military ? total * 0.15 : 0;
     promoApplied = 'None';
-    if (bfSavings > 0 && bfSavings >= milSavings) {
-      total -= bfSavings;
-      promoApplied = 'Black Friday 50% off labor';
-      lines.push(`🏷️ Black Friday — 50% off labor (${bfTVCount()} TV${bfTVCount() > 1 ? 's' : ''}) — −$${bfSavings.toFixed(2)}`);
-      if (state.military) lines.push(`<em>Military discount doesn't combine with Black Friday — we applied the bigger savings.</em>`);
-    } else if (milSavings > 0) {
+    if (milSavings > 0) {
       total -= milSavings;
       promoApplied = 'Military 15%';
       lines.push(`🎖️ Military Discount (15%) — −$${milSavings.toFixed(2)}`);
-      if (window.AMS_BF && window.AMS_BF.active && bfSavings === 0) lines.push(`<em>Add our mount to get 50% off labor instead.</em>`);
     }
 
-    // Referral credit (stacks with Black Friday)
+    // Referral credit
     if (referralName() && total > 0) {
       const credit = Math.min(25, total);
       total -= credit;
@@ -885,20 +873,6 @@
     const heard = document.getElementById('heardAbout');
     const ref = document.getElementById('referredBy');
     return heard && heard.value === 'Friend referral' && ref ? ref.value.trim() : '';
-  }
-  // Black Friday: 50% off labor for each 50"-or-less / 51"–86" TV paired with one of our mounts.
-  // Larger labor gets the discount first. Over 86" / commercial excluded.
-  function bfTVCount() {
-    if (!(window.AMS_BF && window.AMS_BF.active)) return 0;
-    const ourMounts = mountQty.mountTilting + mountQty.mountFullMotion;
-    return Math.min(ourMounts, tvQty.small + tvQty.large);
-  }
-  function calcBlackFriday() {
-    let n = bfTVCount();
-    if (n === 0) return 0;
-    const large = Math.min(n, tvQty.large); n -= large;
-    const small = Math.min(n, tvQty.small);
-    return (large * PRICING.baseLarge + small * PRICING.baseSmall) * window.AMS_BF.laborDiscount;
   }
 
   function updateQuote() {
@@ -922,9 +896,6 @@
     updateQuote();
   });
   document.getElementById('referredBy').addEventListener('input', updateQuote);
-
-  // Black Friday mount-step note
-  if (window.AMS_BF && window.AMS_BF.active) document.getElementById('bfMountNote').hidden = false;
 
   updateNav();
   updateQuote();
