@@ -479,7 +479,7 @@
   <div class="success" id="success">
     <div class="success-icon">✓</div>
     <h2>Quote Request Sent!</h2>
-    <p id="success-msg">Thanks! We'll review your details and get back to you within 1 business day.</p>
+    <p id="success-msg">Thanks! We'll review your details and get back to you shortly, usually within an hour.</p>
     <button class="restart-btn" id="restart">Submit Another</button>
   </div>
 
@@ -782,7 +782,7 @@
         document.getElementById('nav').style.display = 'none';
         const msg = contactMode === 'callback'
           ? `Thanks, <strong>${name}</strong>! We'll give you a call shortly. We look forward to speaking with you.`
-          : `Thanks, <strong>${name}</strong>. We'll review your details and get back to you at <strong>${email}</strong> within 1 business day.`;
+          : `Thanks, <strong>${name}</strong>. We'll review your details and get back to you at <strong>${email}</strong> shortly, usually within an hour.`;
         document.getElementById('success-msg').innerHTML = msg;
         document.getElementById('success').classList.add('visible');
       } else {

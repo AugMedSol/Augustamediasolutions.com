@@ -212,7 +212,7 @@
     <div class="form-card">
       <div class="form-head">
         <h3>Book a Consultation</h3>
-        <p>I'll reach out within 1 business day to set up a time to talk</p>
+        <p>I'll reach out shortly, usually within an hour, to set up a time to talk</p>
       </div>
 
       <div id="formArea">
@@ -279,7 +279,7 @@
       <div class="success" id="success">
         <div class="success-icon">✓</div>
         <h3>Request Sent</h3>
-        <p id="successMsg">Thanks! I'll reach out within 1 business day to set up your consultation.</p>
+        <p id="successMsg">Thanks! I'll reach out shortly, usually within an hour, to set up your consultation.</p>
       </div>
     </div>
   </div>
@@ -356,7 +356,7 @@
       const res = await fetch('https://formspree.io/f/mgoddwpg', { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd });
       if (res.ok) {
         document.getElementById('formArea').style.display = 'none';
-        document.getElementById('successMsg').innerHTML = `Thanks, <strong>${esc(val('name'))}</strong>! I'll reach out at <strong>${esc(val('email'))}</strong> within 1 business day to set up your consultation.`;
+        document.getElementById('successMsg').innerHTML = `Thanks, <strong>${esc(val('name'))}</strong>! I'll reach out at <strong>${esc(val('email'))}</strong> shortly, usually within an hour, to set up your consultation.`;
         document.getElementById('success').classList.add('visible');
       } else {
         btn.disabled = false; btn.textContent = 'Request Consultation';
