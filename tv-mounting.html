@@ -716,7 +716,7 @@
     fd.append('Full-Motion Mounts', mountQty.mountFullMotion);
     fd.append('No Mount Needed', mountQty.mountNone);
     fd.append('Ceiling Height', state.ceilingType);
-    fd.append('Cable Concealment (TVs)', addonQty.cableConceal);
+    fd.append('External Cable Management (TVs)', addonQty.cableConceal);
     fd.append('Soundbar Mounting (TVs)', addonQty.soundbar);
     fd.append('Military Discount', state.military ? 'Yes' : 'No');
     const quoteNow = calcQuote();
@@ -841,7 +841,7 @@
     if (addonQty.cableConceal > 0) {
       const lineTotal = PRICING.cableConceal * addonQty.cableConceal;
       total += lineTotal;
-      lines.push(`Cable Concealment${addonQty.cableConceal > 1 ? ' ×' + addonQty.cableConceal : ''} — $${lineTotal.toFixed(2)}`);
+      lines.push(`External Cable Management${addonQty.cableConceal > 1 ? ' ×' + addonQty.cableConceal : ''} — $${lineTotal.toFixed(2)}`);
     }
     if (addonQty.soundbar > 0) {
       const lineTotal = PRICING.soundbar * addonQty.soundbar;
