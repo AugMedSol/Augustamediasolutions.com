@@ -689,6 +689,15 @@
     uploadZone.classList.toggle('has-files', uploadedFiles.length > 0);
   }
 
+
+  // Instant lead alert via Zapier (text to Shawn + AMS Leads sheet + customer confirmation email).
+  // Fires independently of Formspree so a Formspree spam-filter hit can't swallow the lead.
+  const ZAP_LEADS_URL = 'https://hooks.zapier.com/hooks/catch/16975592/6UfzIJfyrRGIHXkG/';
+  function sendLeadToZap(payload) {
+    try {
+      fetch(ZAP_LEADS_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(payload) });
+    } catch (_) {}
+  }
   async function submitForm() {
     const name = document.getElementById('name').value.trim();
     const email = contactMode === 'form' ? document.getElementById('email').value.trim() : '';
@@ -729,6 +738,36 @@
       fd.append('Notes', document.getElementById('callback-notes').value);
     }
     uploadedFiles.forEach((file, i) => fd.append(`Photo ${i + 1}`, file, file.name));
+
+    const tvParts = [];
+    if (tvQty.small) tvParts.push(`${tvQty.small}x <=50in`);
+    if (tvQty.large) tvParts.push(`${tvQty.large}x 55-86in`);
+    if (tvQty.xlarge) tvParts.push(`${tvQty.xlarge}x 85in+`);
+    const mountParts = [];
+    if (mountQty.mountTilting) mountParts.push(`${mountQty.mountTilting} tilt`);
+    if (mountQty.mountFullMotion) mountParts.push(`${mountQty.mountFullMotion} full-motion`);
+    if (mountQty.mountNone) mountParts.push(`${mountQty.mountNone} own mount`);
+    const extraParts = [];
+    if (addonQty.soundbar) extraParts.push(`${addonQty.soundbar} soundbar`);
+    if (addonQty.cableConceal) extraParts.push(`${addonQty.cableConceal} cord mgmt`);
+    if (state.ceilingType) extraParts.push(`ceiling ${state.ceilingType}`);
+    if (state.military) extraParts.push('Military');
+    if (promoApplied && promoApplied !== 'None') extraParts.push(promoApplied);
+    const timing = contactMode === 'form'
+      ? [state.day, state.time].filter(Boolean).join(' ')
+      : (state.calltime ? `call ${state.calltime}` : '');
+    sendLeadToZap({
+      source: contactMode === 'callback' ? 'TV Mounting Callback' : 'TV Mounting Quote',
+      name,
+      email,
+      phone: document.getElementById('phone').value,
+      city: document.getElementById('city').value,
+      details: [tvParts.join(' + '), state.wallType, mountParts.join(', '), extraParts.join(', '), timing].filter(Boolean).join(', '),
+      estimatedTotal: `$${quoteNow.total.toFixed(2)}`,
+      heardAbout: document.getElementById('heardAbout').value || 'Not specified',
+      referredBy: referralName() || 'None',
+      notes: document.getElementById(contactMode === 'form' ? 'notes' : 'callback-notes').value,
+    });
 
     try {
       const res = await fetch('https://formspree.io/f/mgoddwpg', {

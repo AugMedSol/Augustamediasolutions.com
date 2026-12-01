@@ -313,6 +313,15 @@
 
   function esc(s) { return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
+
+  // Instant lead alert via Zapier (text to Shawn + AMS Leads sheet + customer confirmation email).
+  // Fires independently of Formspree so a Formspree spam-filter hit can't swallow the lead.
+  const ZAP_LEADS_URL = 'https://hooks.zapier.com/hooks/catch/16975592/6UfzIJfyrRGIHXkG/';
+  function sendLeadToZap(payload) {
+    try {
+      fetch(ZAP_LEADS_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(payload) });
+    } catch (_) {}
+  }
   document.getElementById('submitBtn').addEventListener('click', async () => {
     if (!canSubmit()) return;
     const btn = document.getElementById('submitBtn');
@@ -331,6 +340,17 @@
     fd.append('Attendance', val('attendance') || 'Not specified');
     fd.append('Venue', val('venue'));
     fd.append('Notes', val('notes'));
+
+    sendLeadToZap({
+      source: 'Meeting & Event AV',
+      name: val('name'),
+      email: val('email'),
+      phone: val('phone'),
+      city: val('venue'),
+      details: [val('org'), needs.size ? [...needs].join(', ') : '', val('eventDate'), val('startTime'),
+        val('length'), val('attendance') ? `${val('attendance')} ppl` : ''].filter(Boolean).join(', '),
+      notes: val('notes'),
+    });
 
     try {
       const res = await fetch('https://formspree.io/f/mgoddwpg', { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd });

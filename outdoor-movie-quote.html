@@ -436,7 +436,7 @@
 
   <script>
     const FORMSPREE_URL = 'https://formspree.io/f/mgoddwpg';
-    const ZAPIER_URL = 'https://hooks.zapier.com/hooks/catch/16975592/4yqto3e/';
+    const ZAPIER_URL = 'https://hooks.zapier.com/hooks/catch/16975592/6UfzIJfyrRGIHXkG/';
 
     const form = document.getElementById('movieForm');
     const submitBtn = document.getElementById('submitBtn');
@@ -462,6 +462,26 @@
         _subject: `Outdoor Movie Night Request — ${form.firstName.value} ${form.lastName.value}`
       };
 
+      // Instant lead alert via Zapier (text + AMS Leads sheet + customer email).
+      // Sent first and independently of Formspree so a spam-filter hit can't swallow the lead.
+      try {
+        fetch(ZAPIER_URL, {
+          method: 'POST', mode: 'no-cors', keepalive: true,
+          body: new URLSearchParams({
+            source: 'Outdoor Movie Night',
+            name: `${data.firstName} ${data.lastName}`.trim(),
+            firstName: data.firstName,
+            email: data.email,
+            phone: data.phone,
+            city: data.eventLocation,
+            details: [data.eventType, data.eventDate, data.guestCount ? `${data.guestCount} guests` : '',
+              data.preferredMovie !== 'Not specified' ? `Movie: ${data.preferredMovie}` : ''].filter(Boolean).join(', '),
+            heardAbout: data.hearAboutUs,
+            notes: data.message === 'None' ? '' : data.message,
+          })
+        });
+      } catch (_) {}
+
       try {
         // Formspree submission
         const formData = new FormData();
@@ -472,18 +492,6 @@
           body: formData,
           headers: { 'Accept': 'application/json' }
         });
-
-        // Zapier SMS submission
-        try {
-          await fetch(ZAPIER_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              ...data,
-              source: 'Outdoor Movie Night Form'
-            })
-          });
-        } catch (_) {}
 
         if (fsRes.ok) {
           form.style.display = 'none';

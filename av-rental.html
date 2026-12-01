@@ -571,6 +571,15 @@
     updateNav();
   });
 
+
+  // Instant lead alert via Zapier (text to Shawn + AMS Leads sheet + customer confirmation email).
+  // Fires independently of Formspree so a Formspree spam-filter hit can't swallow the lead.
+  const ZAP_LEADS_URL = 'https://hooks.zapier.com/hooks/catch/16975592/6UfzIJfyrRGIHXkG/';
+  function sendLeadToZap(payload) {
+    try {
+      fetch(ZAP_LEADS_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(payload) });
+    } catch (_) {}
+  }
   async function submitForm() {
     const name = document.getElementById('name').value.trim();
     const email = document.getElementById('email').value.trim();
@@ -601,6 +610,23 @@
     fd.append('Duration', duration);
     fd.append('Delivery & Setup', state.delivery || 'Not specified');
     fd.append('Notes', document.getElementById('notes').value);
+
+    const gear = [
+      [qty.tv, 'TV'], [qty.projector, 'projector'], [qty.speaker, 'sm PA'], [qty.speakerLarge, 'lg PA'],
+      [qty.micWired, 'wired mic'], [qty.micWireless, 'wireless mic'],
+    ].filter(([n]) => n).map(([n, l]) => `${n} ${l}`).join(', ');
+    sendLeadToZap({
+      source: 'AV Rental Inquiry',
+      name,
+      email,
+      phone: document.getElementById('phone').value,
+      city: document.getElementById('venue').value,
+      details: [gear, state.eventType, document.getElementById('startDate').value,
+        `${duration} ${durationType === 'hourly' ? 'hr' : 'day'}`,
+        state.attendance ? `${state.attendance} ppl` : '',
+        state.delivery ? `delivery: ${state.delivery}` : ''].filter(Boolean).join(', '),
+      notes: document.getElementById('notes').value,
+    });
 
     try {
       const res = await fetch('https://formspree.io/f/mgoddwpg', {
