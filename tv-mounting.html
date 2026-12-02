@@ -305,7 +305,7 @@
         </div>
       </div>
       <div class="size-row">
-        <div class="size-info"><span class="size-name">51"–86"</span><span class="size-price">$250 each</span></div>
+        <div class="size-info"><span class="size-name">55"–86"</span><span class="size-price">$250 each</span></div>
         <div class="size-counter">
           <button class="size-btn" data-size="large" data-dir="dec">−</button>
           <span class="size-val" id="qty-large">0</span>
@@ -313,11 +313,19 @@
         </div>
       </div>
       <div class="size-row">
-        <div class="size-info"><span class="size-name">Over 86" / Commercial</span><span class="size-price">$250+ each</span></div>
+        <div class="size-info"><span class="size-name">Over 86"</span><span class="size-price">$350 each</span></div>
         <div class="size-counter">
           <button class="size-btn" data-size="xlarge" data-dir="dec">−</button>
           <span class="size-val" id="qty-xlarge">0</span>
           <button class="size-btn" data-size="xlarge" data-dir="inc">+</button>
+        </div>
+      </div>
+      <div class="size-row">
+        <div class="size-info"><span class="size-name">Pull-down / motorized mantel mount</span><span class="size-price">$400 each · TVs up to 86" · you supply the mantel mount · includes above-fireplace install</span></div>
+        <div class="size-counter">
+          <button class="size-btn" data-size="mantel" data-dir="dec">−</button>
+          <span class="size-val" id="qty-mantel">0</span>
+          <button class="size-btn" data-size="mantel" data-dir="inc">+</button>
         </div>
       </div>
     </div>
@@ -370,6 +378,14 @@
           <button class="size-btn" data-size="cableConceal" data-dir="dec">−</button>
           <span class="size-val" id="qty-cableConceal">0</span>
           <button class="size-btn" data-size="cableConceal" data-dir="inc">+</button>
+        </div>
+      </div>
+      <div class="size-row">
+        <div class="size-info"><span class="size-name">🔥 Above fireplace / high mount</span><span class="size-price">+$75 per TV</span></div>
+        <div class="size-counter">
+          <button class="size-btn" data-size="fireplace" data-dir="dec">−</button>
+          <span class="size-val" id="qty-fireplace">0</span>
+          <button class="size-btn" data-size="fireplace" data-dir="inc">+</button>
         </div>
       </div>
       <div class="size-row">
@@ -523,15 +539,17 @@
   });
 
   // Per-size quantity counters
-  const tvQty = { small: 0, large: 0, xlarge: 0 };
+  const tvQty = { small: 0, large: 0, xlarge: 0, mantel: 0 };
   const mountQty = { mountTilting: 0, mountFullMotion: 0, mountNone: 0 };
-  const addonQty = { cableConceal: 0, soundbar: 0 };
-  const totalTVCount = () => tvQty.small + tvQty.large + tvQty.xlarge;
+  const addonQty = { cableConceal: 0, soundbar: 0, fireplace: 0 };
+  const totalTVCount = () => tvQty.small + tvQty.large + tvQty.xlarge + tvQty.mantel;
+  // Mantel-mount installs already include the above-fireplace work
+  const addonMax = k => k === 'fireplace' ? tvQty.small + tvQty.large + tvQty.xlarge : totalTVCount();
 
   // Add-on counts can't exceed the number of TVs
   function clampAddons() {
-    const max = totalTVCount();
     Object.keys(addonQty).forEach(k => {
+      const max = addonMax(k);
       if (addonQty[k] > max) addonQty[k] = max;
       document.getElementById(`qty-${k}`).textContent = addonQty[k];
       document.getElementById(`qty-${k}`).closest('.size-row').classList.toggle('active', addonQty[k] > 0);
@@ -545,7 +563,7 @@
       // Determine which object to update
       const isAddon = size in addonQty;
       const qtyObj = isAddon ? addonQty : (size in mountQty ? mountQty : tvQty);
-      const max = isAddon ? totalTVCount() : 8;
+      const max = isAddon ? addonMax(size) : 8;
       if (dir === 'inc' && qtyObj[size] < max) qtyObj[size]++;
       if (dir === 'dec' && qtyObj[size] > 0) qtyObj[size]--;
       document.getElementById(`qty-${size}`).textContent = qtyObj[size];
@@ -587,13 +605,13 @@
   document.getElementById('restart').addEventListener('click', () => {
     currentStep = 0;
     tvCount = 1;
-    tvQty.small = 0; tvQty.large = 0; tvQty.xlarge = 0;
+    tvQty.small = 0; tvQty.large = 0; tvQty.xlarge = 0; tvQty.mantel = 0;
     document.querySelectorAll('.size-val').forEach(el => el.textContent = '0');
     document.querySelectorAll('.size-row').forEach(r => r.classList.remove('active'));
     Object.keys(state).forEach(k => state[k] = typeof state[k] === 'boolean' ? false : '');
     document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
     mountQty.mountTilting = 0; mountQty.mountFullMotion = 0; mountQty.mountNone = 0;
-    addonQty.cableConceal = 0; addonQty.soundbar = 0;
+    addonQty.cableConceal = 0; addonQty.soundbar = 0; addonQty.fireplace = 0;
     ['mountTilting','mountFullMotion','mountNone'].forEach(k => {
       const el = document.getElementById(`qty-${k}`);
       if (el) el.textContent = '0';
@@ -711,13 +729,15 @@
     fd.append('TV Size', state.tvSize);
     fd.append('50\" or Less', tvQty.small);
     fd.append('55\"-86\"', tvQty.large);
-    fd.append('85\"+ / Commercial', tvQty.xlarge);
+    fd.append('Over 86\"', tvQty.xlarge);
+    fd.append('Mantel Mount Installs', tvQty.mantel);
     fd.append('Tilting Mounts', mountQty.mountTilting);
     fd.append('Full-Motion Mounts', mountQty.mountFullMotion);
     fd.append('No Mount Needed', mountQty.mountNone);
     fd.append('Ceiling Height', state.ceilingType);
     fd.append('External Cable Management (TVs)', addonQty.cableConceal);
     fd.append('Soundbar Mounting (TVs)', addonQty.soundbar);
+    fd.append('Above Fireplace / High Mount (TVs)', addonQty.fireplace);
     fd.append('Military Discount', state.military ? 'Yes' : 'No');
     const quoteNow = calcQuote();
     fd.append('Promo Applied', promoApplied);
@@ -737,12 +757,14 @@
     const tvParts = [];
     if (tvQty.small) tvParts.push(`${tvQty.small}x <=50in`);
     if (tvQty.large) tvParts.push(`${tvQty.large}x 55-86in`);
-    if (tvQty.xlarge) tvParts.push(`${tvQty.xlarge}x 85in+`);
+    if (tvQty.xlarge) tvParts.push(`${tvQty.xlarge}x over 86in`);
+    if (tvQty.mantel) tvParts.push(`${tvQty.mantel}x mantel mount`);
     const mountParts = [];
     if (mountQty.mountTilting) mountParts.push(`${mountQty.mountTilting} tilt`);
     if (mountQty.mountFullMotion) mountParts.push(`${mountQty.mountFullMotion} full-motion`);
     if (mountQty.mountNone) mountParts.push(`${mountQty.mountNone} own mount`);
     const extraParts = [];
+    if (addonQty.fireplace) extraParts.push(`${addonQty.fireplace} above fireplace`);
     if (addonQty.soundbar) extraParts.push(`${addonQty.soundbar} soundbar`);
     if (addonQty.cableConceal) extraParts.push(`${addonQty.cableConceal} cord mgmt`);
     if (state.ceilingType) extraParts.push(`ceiling ${state.ceilingType}`);
@@ -795,7 +817,10 @@
   // ── Pricing ──────────────────────────────────────────────
   const PRICING = {
     baseSmall: 150,   // 50" or less
-    baseLarge: 250,   // 51"–86" (over 86" / commercial quoted separately)
+    baseLarge: 250,   // 55"–86"
+    baseXL:    350,   // over 86"
+    mantel:    400,   // pull-down / motorized mantel mount, customer-supplied mount
+    fireplace: 75,    // above fireplace / high mount, per TV
     tilting:   57.50,
     fullMotion: 57.50,
     cableConceal: 45,
@@ -806,7 +831,7 @@
   function calcQuote() {
     let total = 0;
     const lines = [];
-    const totalTVs = tvQty.small + tvQty.large + tvQty.xlarge;
+    const totalTVs = totalTVCount();
 
     // Base install per size
     if (tvQty.small > 0) {
@@ -817,12 +842,17 @@
     if (tvQty.large > 0) {
       const lineTotal = PRICING.baseLarge * tvQty.large;
       total += lineTotal;
-      lines.push(`${tvQty.large > 1 ? tvQty.large + ' × ' : ''}51"–86" — $${lineTotal.toFixed(2)}`);
+      lines.push(`${tvQty.large > 1 ? tvQty.large + ' × ' : ''}55"–86" — $${lineTotal.toFixed(2)}`);
     }
     if (tvQty.xlarge > 0) {
-      const lineTotal = PRICING.baseLarge * tvQty.xlarge;
+      const lineTotal = PRICING.baseXL * tvQty.xlarge;
       total += lineTotal;
-      lines.push(`${tvQty.xlarge > 1 ? tvQty.xlarge + ' × ' : ''}Over 86" / Commercial — $${lineTotal.toFixed(2)}`);
+      lines.push(`${tvQty.xlarge > 1 ? tvQty.xlarge + ' × ' : ''}Over 86" — $${lineTotal.toFixed(2)}`);
+    }
+    if (tvQty.mantel > 0) {
+      const lineTotal = PRICING.mantel * tvQty.mantel;
+      total += lineTotal;
+      lines.push(`${tvQty.mantel > 1 ? tvQty.mantel + ' × ' : ''}Mantel Mount Install — $${lineTotal.toFixed(2)}`);
     }
 
     // Mount types — price per quantity selected
@@ -842,6 +872,11 @@
       const lineTotal = PRICING.cableConceal * addonQty.cableConceal;
       total += lineTotal;
       lines.push(`External Cable Management${addonQty.cableConceal > 1 ? ' ×' + addonQty.cableConceal : ''} — $${lineTotal.toFixed(2)}`);
+    }
+    if (addonQty.fireplace > 0) {
+      const lineTotal = PRICING.fireplace * addonQty.fireplace;
+      total += lineTotal;
+      lines.push(`Above Fireplace / High Mount${addonQty.fireplace > 1 ? ' ×' + addonQty.fireplace : ''} — $${lineTotal.toFixed(2)}`);
     }
     if (addonQty.soundbar > 0) {
       const lineTotal = PRICING.soundbar * addonQty.soundbar;
@@ -878,7 +913,7 @@
   function updateQuote() {
     const bar = document.getElementById('quoteBar');
     const { total, lines } = calcQuote();
-    const hasEnough = (tvQty.small + tvQty.large + tvQty.xlarge) > 0;
+    const hasEnough = totalTVCount() > 0;
     bar.style.display = hasEnough ? '' : 'none';
     document.getElementById('quoteAmount').textContent = `$${total.toFixed(2)}`;
     document.getElementById('quoteBreakdown').innerHTML = lines.join('<br>');
@@ -916,7 +951,7 @@
 
       <details class="amsfaq-item">
         <summary><span class="amsfaq-num">01</span><span class="amsfaq-q">How much does TV mounting cost?</span><span class="amsfaq-icon" aria-hidden="true"></span></summary>
-        <div class="amsfaq-a"><p>TV mounting starts at $150. Your final price depends on TV size, wall type, and any add-ons. Request a quote and we'll give you an exact price before any work begins.</p></div>
+        <div class="amsfaq-a"><p>TV mounting is $150 for TVs 50" or less, $250 for 55"–86", and $350 for TVs over 86". Your final price depends on TV size, wall type, and any add-ons. Request a quote and we'll give you an exact price before any work begins.</p></div>
       </details>
 
       <details class="amsfaq-item">
@@ -926,7 +961,7 @@
 
       <details class="amsfaq-item">
         <summary><span class="amsfaq-num">03</span><span class="amsfaq-q">Can you mount a TV above a fireplace?</span><span class="amsfaq-icon" aria-hidden="true"></span></summary>
-        <div class="amsfaq-a"><p>Yes. If your fireplace has a mantel, it deflects most of the heat away from the TV. If there's no mantel, we may add a heat shield to protect the TV. If you're worried about the TV sitting too high, we also offer pull-down mounts that lower the screen to eye level when you're watching.</p></div>
+        <div class="amsfaq-a"><p>Yes. If your fireplace has a mantel, it deflects most of the heat away from the TV. If there's no mantel, we may add a heat shield to protect the TV. If you're worried about the TV sitting too high, we also offer pull-down mounts that lower the screen to eye level when you're watching. Above-fireplace mounting is $75 extra per TV, and a pull-down or motorized mantel mount install is $400 (you supply the mantel mount).</p></div>
       </details>
 
       <details class="amsfaq-item">
@@ -1107,7 +1142,7 @@
     {
       "@type": "Question",
       "name": "How much does TV mounting cost?",
-      "acceptedAnswer": { "@type": "Answer", "text": "TV mounting starts at $150. Your final price depends on TV size, wall type, and any add-ons. Request a quote and we'll give you an exact price before any work begins." }
+      "acceptedAnswer": { "@type": "Answer", "text": "TV mounting is $150 for TVs 50\" or less, $250 for 55\"–86\", and $350 for TVs over 86\". Your final price depends on TV size, wall type, and any add-ons. Request a quote and we'll give you an exact price before any work begins." }
     },
     {
       "@type": "Question",
@@ -1117,7 +1152,7 @@
     {
       "@type": "Question",
       "name": "Can you mount a TV above a fireplace?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. If your fireplace has a mantel, it deflects most of the heat away from the TV. If there's no mantel, we may add a heat shield to protect the TV. If you're worried about the TV sitting too high, we also offer pull-down mounts that lower the screen to eye level when you're watching." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. If your fireplace has a mantel, it deflects most of the heat away from the TV. If there's no mantel, we may add a heat shield to protect the TV. If you're worried about the TV sitting too high, we also offer pull-down mounts that lower the screen to eye level when you're watching. Above-fireplace mounting is $75 extra per TV, and a pull-down or motorized mantel mount install is $400 (you supply the mantel mount)." }
     },
     {
       "@type": "Question",
