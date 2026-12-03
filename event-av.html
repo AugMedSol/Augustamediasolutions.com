@@ -20,105 +20,10 @@
 <meta name="twitter:title" content="Meeting &amp; Event AV — Augusta Media Solutions"/>
 <meta name="twitter:description" content="On-site AV tech for meetings, trainings, and presentations in Augusta, GA."/>
 <meta name="twitter:image" content="https://augustamediasolutions.com/favicon-512.png"/>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { min-height: 100%; }
-  body { font-family: 'DM Sans', sans-serif; background: #f5f4f0; color: #1a1a1a; overflow-x: hidden; }
-  :root { --blue: #3791CB; --black: #1a1a1a; --white: #fff; --gray: #f5f4f0; }
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
 
-  nav {
-    background: #fff; display: flex; align-items: center; justify-content: space-between;
-    padding: 0 40px; height: 64px; border-bottom: 2px solid var(--blue);
-    box-shadow: 0 2px 20px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100;
-  }
-  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.1em; color: var(--black); text-decoration: none; }
-  .nav-logo span { color: var(--blue); }
-  .nav-back { display: flex; align-items: center; gap: 8px; color: var(--blue); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-  .nav-back::before { content: '←'; font-size: 16px; }
-
-  .page-header { background: var(--blue); padding: 56px 40px 48px; text-align: center; }
-  .page-header h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(38px, 6vw, 66px); color: #fff; letter-spacing: 0.02em; margin-bottom: 10px; line-height: 1; }
-  .page-header p { font-size: 17px; color: rgba(255,255,255,0.9); font-weight: 300; max-width: 620px; margin: 0 auto 24px; line-height: 1.6; }
-  .header-cta { display: inline-block; background: #fff; color: var(--blue); text-decoration: none; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; padding: 14px 28px; border: 2px solid #fff; box-shadow: 4px 4px 0 #1a1a1a; }
-
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-  section { padding: 64px 0; }
-  .section-label { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
-  .section-label::before { content: ''; width: 20px; height: 2px; background: var(--blue); }
-  h2.section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(32px, 4.5vw, 46px); letter-spacing: 0.02em; line-height: 1; margin-bottom: 12px; }
-  .section-sub { font-size: 16px; color: #666; max-width: 600px; line-height: 1.7; margin-bottom: 36px; font-weight: 300; }
-
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
-  .tile { background: #fff; padding: 32px 26px; }
-  .tile h3 { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 0.04em; margin: 14px 0 10px; }
-  .tile ul { list-style: none; }
-  .tile li { font-size: 14px; color: #555; line-height: 1.55; padding: 5px 0 5px 18px; position: relative; }
-  .tile li::before { content: ''; position: absolute; left: 0; top: 12px; width: 8px; height: 2px; background: var(--blue); }
-
-
-  .fit-list { display: flex; flex-wrap: wrap; gap: 8px; }
-  .fit-chip { background: #fff; border: 2px solid #e0e0e0; padding: 9px 15px; font-size: 14px; color: #333; }
-  .fit-chip.feature { border-color: var(--blue); color: var(--blue); font-weight: 600; }
-
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
-  .step-item { counter-increment: s; }
-  .step-item::before { content: counter(s); display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: var(--blue); color: #fff; font-weight: 700; font-size: 15px; margin-bottom: 12px; }
-  .step-item h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
-  .step-item p { font-size: 14px; color: #666; line-height: 1.55; }
-
-  .alt-link { margin-top: 28px; font-size: 14px; color: #666; }
-  .alt-link a { color: var(--blue); font-weight: 600; }
-
-  /* Form */
-  .form-card { background: #fff; border: 2px solid var(--blue); box-shadow: 6px 6px 0 var(--blue); max-width: 640px; margin: 0 auto; }
-  .form-head { background: var(--blue); color: #fff; padding: 24px 28px; }
-  .form-head h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
-  .form-head p { font-size: 13px; color: rgba(255,255,255,0.8); margin-top: 4px; }
-  .form-body { padding: 26px 28px 8px; }
-  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
-  label.fl { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #555; margin-bottom: 8px; }
-  input[type=text], input[type=email], input[type=tel], input[type=date], input[type=time], textarea, select {
-    width: 100%; padding: 10px 14px; border: 2px solid #e0e0e0; font-size: 15px; font-family: inherit;
-    margin-bottom: 20px; outline: none; border-radius: 0; background: #fff; color: #1a1a1a; transition: border-color .15s;
-  }
-  input:focus, textarea:focus, select:focus { border-color: var(--blue); }
-  textarea { resize: vertical; min-height: 90px; }
-  .chip-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-  .chip { padding: 8px 14px; border: 2px solid #e0e0e0; background: transparent; font-size: 13px; font-family: inherit; cursor: pointer; border-radius: 0; color: #333; transition: all .15s; }
-  .chip:hover { border-color: var(--blue); }
-  .chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
-  .form-foot { padding: 0 28px 28px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .submit-btn { padding: 13px 30px; background: var(--blue); border: 2px solid var(--blue); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: 0.05em; cursor: pointer; font-family: inherit; }
-  .submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .req-note { font-size: 12px; color: #999; }
-  .success { display: none; padding: 48px 28px; text-align: center; }
-  .success.visible { display: block; }
-  .success-icon { width: 64px; height: 64px; background: var(--blue); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 18px; }
-  .success h3 { font-size: 24px; margin-bottom: 10px; }
-  .success p { font-size: 15px; color: #555; line-height: 1.6; }
-
-  footer { background: #1e2a35; padding: 32px 40px; border-top: 2px solid var(--blue); text-align: center; }
-  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.35); }
-  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 0.1em; color: #fff; text-decoration: none; display: inline-block; margin-bottom: 8px; }
-  .footer-logo span { color: var(--blue); }
-
-  @media (max-width: 860px) {
-    .grid-3 { grid-template-columns: 1fr; }
-    .steps { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 640px) {
-    nav { padding: 0 16px; }
-    .nav-logo { font-size: 18px; }
-    .page-header { padding: 40px 16px 36px; }
-    section { padding: 48px 0; }
-    .wrap { padding: 0 16px; }
-    .steps { grid-template-columns: 1fr; }
-    .row-2 { grid-template-columns: 1fr; }
-    .form-body { padding: 22px 18px 6px; }
-    .form-foot { padding: 0 18px 22px; }
-  }
-</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-10895429405"></script>
 <script>
@@ -127,86 +32,246 @@
   gtag('js', new Date());
   gtag('config', 'AW-10895429405');
 </script>
+<link rel="stylesheet" href="css/site.css?v=67650a17"/>
+<style>
+.lf *, .lf *::before, .lf *::after{ box-sizing: border-box; margin: 0; padding: 0; }
+.lf{ --blue: var(--navy); --black: #1a1a1a; --white: #fff; --gray: #f5f4f0; }
+.lf .wrap{ max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.lf section{ padding: 64px 0; }
+.lf .section-label{ display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--navy); margin-bottom: 12px; }
+.lf .section-label::before{ content: ''; width: 20px; height: 2px; background: var(--navy); }
+.lf h2.section-title{ font-family: Montserrat, sans-serif; font-size: clamp(32px, 4.5vw, 46px); letter-spacing: 0.02em; line-height: 1; margin-bottom: 12px; }
+.lf .section-sub{ font-size: 16px; color: #666; max-width: 600px; line-height: 1.7; margin-bottom: 36px; font-weight: 300; }
+.lf .grid-3{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.lf .tile{ background: #fff; padding: 32px 26px; }
+.lf .tile h3{ font-family: Montserrat, sans-serif; font-size: 24px; letter-spacing: 0.04em; margin: 14px 0 10px; }
+.lf .tile ul{ list-style: none; }
+.lf .tile li{ font-size: 14px; color: #555; line-height: 1.55; padding: 5px 0 5px 18px; position: relative; }
+.lf .tile li::before{ content: ''; position: absolute; left: 0; top: 12px; width: 8px; height: 2px; background: var(--navy); }
+.lf .fit-list{ display: flex; flex-wrap: wrap; gap: 8px; }
+.lf .fit-chip{ background: #fff; border: 2px solid #e0e0e0; padding: 9px 15px; font-size: 14px; color: #333; }
+.lf .fit-chip.feature{ border-color: var(--navy); color: var(--navy); font-weight: 600; }
+.lf .steps{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+.lf .step-item{ counter-increment: s; }
+.lf .step-item::before{ content: counter(s); display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: var(--navy); color: #fff; font-weight: 700; font-size: 15px; margin-bottom: 12px; }
+.lf .step-item h4{ font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.lf .step-item p{ font-size: 14px; color: #666; line-height: 1.55; }
+.lf .alt-link{ margin-top: 28px; font-size: 14px; color: #666; }
+.lf .alt-link a{ color: var(--navy); font-weight: 600; }
+.lf .form-card{ background: #fff; border: 2px solid var(--navy); box-shadow: 6px 6px 0 var(--navy); max-width: 640px; margin: 0 auto; }
+.lf .form-head{ background: var(--navy); color: #fff; padding: 24px 28px; }
+.lf .form-head h3{ font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+.lf .form-head p{ font-size: 13px; color: rgba(255,255,255,0.8); margin-top: 4px; }
+.lf .form-body{ padding: 26px 28px 8px; }
+.lf .row-2{ display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.lf label.fl{ display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #555; margin-bottom: 8px; }
+.lf input[type=text], .lf input[type=email], .lf input[type=tel], .lf input[type=date], .lf input[type=time], .lf textarea, .lf select{
+    width: 100%; padding: 10px 14px; border: 2px solid #e0e0e0; font-size: 15px; font-family: inherit;
+    margin-bottom: 20px; outline: none; border-radius: 0; background: #fff; color: #1a1a1a; transition: border-color .15s;
+  }
+.lf input:focus, .lf textarea:focus, .lf select:focus{ border-color: var(--navy); }
+.lf textarea{ resize: vertical; min-height: 90px; }
+.lf .chip-grid{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.lf .chip{ padding: 8px 14px; border: 2px solid #e0e0e0; background: transparent; font-size: 13px; font-family: inherit; cursor: pointer; border-radius: 0; color: #333; transition: all .15s; }
+.lf .chip:hover{ border-color: var(--navy); }
+.lf .chip.active{ background: var(--navy); border-color: var(--navy); color: #fff; }
+.lf .form-foot{ padding: 0 28px 28px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.lf .submit-btn{ padding: 13px 30px; background: var(--navy); border: 2px solid var(--navy); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: 0.05em; cursor: pointer; font-family: inherit; }
+.lf .submit-btn:disabled{ opacity: 0.4; cursor: not-allowed; }
+.lf .req-note{ font-size: 12px; color: #999; }
+.lf .success{ display: none; padding: 48px 28px; text-align: center; }
+.lf .success.visible{ display: block; }
+.lf .success-icon{ width: 64px; height: 64px; background: var(--navy); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 18px; }
+.lf .success h3{ font-size: 24px; margin-bottom: 10px; }
+.lf .success p{ font-size: 15px; color: #555; line-height: 1.6; }
+@media (max-width: 860px){.lf .grid-3{ grid-template-columns: 1fr; }
+.lf .steps{ grid-template-columns: 1fr 1fr; }}
+@media (max-width: 640px){.lf section{ padding: 48px 0; }
+.lf .wrap{ padding: 0 16px; }
+.lf .steps{ grid-template-columns: 1fr; }
+.lf .row-2{ grid-template-columns: 1fr; }
+.lf .form-body{ padding: 22px 18px 6px; }
+.lf .form-foot{ padding: 0 18px 22px; }}
+/* ---------- new look for the live forms (their layout and show/hide rules above are unchanged) ---------- */
+.lf{font-family:Inter,system-ui,sans-serif;color:var(--body);--blue:#0E2A47}
+.lf h1,.lf h2,.lf h3,.lf h4{color:inherit}
+.lf .form-wrap{max-width:720px;padding:0;margin:0 auto}
+.lf .card,.lf .form-wrap .card,.lf .form-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(14,42,71,.08);overflow:hidden;max-width:none;width:100%}
+.lf .header{background:var(--navy);color:#fff;padding:24px 28px}
+.lf .header h1{font:800 24px Montserrat,sans-serif;color:#fff}
+.lf .header p{color:#A9B8CA;font-family:Inter,sans-serif}
+.lf .body{padding:8px 28px 28px}
+.lf h2.step-title{font:800 20px Montserrat,sans-serif;color:var(--ink);letter-spacing:-.01em;margin:26px 0 14px;padding-top:22px;border-top:1px solid var(--line)}
+.lf .lf-first h2.step-title,.lf #step-0 h2.step-title{border-top:0;padding-top:0}
+.lf .step-hint{font-family:Inter,sans-serif;color:var(--muted);font-size:14px}
+.lf label.field-label,.lf .field-label,.lf .fl,.lf .form-group label,.lf .form-row label{display:block;font:700 13px Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.lf input[type=text],.lf input[type=email],.lf input[type=tel],.lf input[type=date],.lf input[type=time],.lf input[type=number],.lf select,.lf textarea,.lf .field-select{border:1.5px solid var(--line);border-radius:8px;font:500 15px Inter,sans-serif;color:var(--ink);background:#fff}
+.lf input:focus,.lf select:focus,.lf textarea:focus{outline:none;border-color:var(--navy)}
+.lf .chip,.lf .timeslot-btn,.lf .fit-chip{border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:600 14px Inter,sans-serif}
+.lf .chip:hover,.lf .timeslot-btn:hover{border-color:#B9C3CF}
+.lf .chip.active,.lf .timeslot-btn.active{border-color:var(--navy);background:#EEF3F8;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.lf .contact-toggle,.lf .duration-toggle{border:0;background:var(--mist);padding:5px;border-radius:10px;gap:6px}
+.lf .contact-tab,.lf .duration-tab{border:0;border-radius:7px;background:transparent;color:var(--muted);font:700 14px Montserrat,sans-serif;text-transform:none;letter-spacing:0}
+.lf .contact-tab.active,.lf .duration-tab.active{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(14,42,71,.12)}
+.lf .size-row,.lf .equip-row{border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.lf .size-row.active,.lf .equip-row.active{border-color:var(--navy);background:#F7FAFD}
+.lf .size-name,.lf .equip-name{font:700 15px Montserrat,sans-serif;color:var(--ink)}
+.lf .size-price,.lf .equip-sub{font-family:Inter,sans-serif;color:var(--muted)}
+.lf .size-counter,.lf .equip-counter{border:0;gap:8px}
+.lf .size-btn,.lf .equip-btn{width:34px;height:34px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font:700 18px Montserrat,sans-serif}
+.lf .size-btn:hover,.lf .equip-btn:hover{border-color:var(--navy);background:#fff;color:var(--navy)}
+.lf .size-val,.lf .equip-val{font:800 16px Montserrat,sans-serif;color:var(--ink);border:0;background:transparent}
+.lf .toggle-row{border:1.5px solid var(--amber) !important;border-radius:10px;background:#fff}
+.lf .toggle-row.active{background:#FFF9EA}
+.lf .toggle-check{color:var(--amber-ink)}
+.lf .upload-zone{border:1.5px dashed #B9C3CF;border-radius:10px;background:#fff}
+.lf .upload-zone.has-files{border-color:var(--navy)}
+.lf .preview-item img{border:1.5px solid var(--line);border-radius:6px}
+.lf .preview-remove{background:var(--navy);border-radius:50%}
+.lf .callback-info{border-left:3px solid var(--amber);background:#FFF9EA;border-radius:6px}
+.lf .nav{background:#FBFCFD;border-top:1px solid var(--line);padding:18px 28px}
+.lf .next-btn,.lf .submit-btn{background:var(--amber);color:var(--navy);border:0;border-radius:8px;font:700 15px Montserrat,sans-serif;letter-spacing:0;text-transform:none;padding:14px 26px;box-shadow:none}
+.lf .next-btn:hover:not(:disabled),.lf .submit-btn:hover:not(:disabled){background:#FFBA1A;color:var(--navy);transform:none;box-shadow:none}
+.lf .next-btn:disabled,.lf .submit-btn:disabled{opacity:.45}
+.lf .back-btn,.lf .restart-btn,.lf .btn-back{background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:8px;font:700 15px Montserrat,sans-serif;letter-spacing:0;text-transform:none;box-shadow:none}
+.lf .quote-bar,.lf .summary-bar{background:var(--navy);color:#C9D5E3;border-top:0}
+.lf .quote-label{color:var(--amber);font:700 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.lf .quote-amount{font:800 30px Montserrat,sans-serif;color:#fff}
+.lf .quote-note,.lf .quote-breakdown{color:#C9D5E3}
+.lf .success-icon{background:var(--amber);color:var(--navy);border-radius:50%}
+.lf .success h2,.lf .success-title{font:800 24px Montserrat,sans-serif;color:var(--ink)}
+.lf .progress{background:#fff;border-bottom:1px solid var(--line)}
+.lf .prog-dot{background:var(--line);color:var(--muted);border:0;font-family:Montserrat,sans-serif}
+.lf .prog-dot.active{background:var(--navy);color:var(--amber)}
+.lf .prog-dot.done{background:var(--amber);color:var(--navy)}
+.lf .prog-label{font-family:Inter,sans-serif;color:var(--muted)}
+.lf .prog-label.active{color:var(--navy)}
+
+/* FAQ block on the quote page */
+.lf .amsfaq{background:#fff;padding:88px 32px}
+.lf .amsfaq-eyebrow{font:700 12px Montserrat,sans-serif;letter-spacing:.14em;color:var(--amber-ink);border:0;padding:0;background:none}
+.lf .amsfaq-title{font:800 38px Montserrat,sans-serif;color:var(--ink);letter-spacing:-.01em;line-height:1.12}
+.lf .amsfaq-sub{color:var(--muted)}
+.lf .amsfaq-item{border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:none}
+.lf .amsfaq-item[open]{border-color:var(--navy)}
+.lf .amsfaq-num{font:800 15px Montserrat,sans-serif;color:var(--amber-ink)}
+.lf .amsfaq-q{font:700 16px Montserrat,sans-serif;color:var(--ink);letter-spacing:0}
+.lf .amsfaq-icon{border-color:var(--line);border-radius:6px}
+.lf .amsfaq-cta{background:var(--navy);border:0;border-radius:14px;box-shadow:none}
+.lf .amsfaq-cta h3{font:800 22px Montserrat,sans-serif;color:#fff}
+.lf .amsfaq-btn{border-radius:8px;font:700 14px Montserrat,sans-serif;text-transform:none;letter-spacing:0;box-shadow:none}
+
+/* Movie night booking card */
+.lf .form-card{padding:28px}
+.lf .form-section-label{font:700 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-ink)}
+.lf .form-divider{border:0;border-top:1px solid var(--line)}
+.lf .optional{color:var(--muted);font-weight:500}
+.lf .form-note{color:var(--muted)}
+.lf.lf-movie .submit-btn{width:100%}
+@media (max-width: 640px){
+  .lf .body{padding:6px 18px 22px}
+  .lf .header{padding:20px 18px}
+  .lf .nav{padding:14px 18px}
+  .lf .form-card{padding:20px 18px}
+  .lf .amsfaq{padding:56px 16px}
+  .lf .amsfaq-title{font-size:28px}
+}
+
+/* AV rental: restore the intended one-step-at-a-time wizard (a stray "." in the old stylesheet broke this rule) */
+.lf.lf-rental .step{display:none}
+.lf.lf-rental .step.visible{display:block}
+.lf.lf-rental h2.step-title{border-top:0;padding-top:0;margin-top:6px}
+
+/* TV visualizer: light theme */
+.lf-viz .viz-controls{background:#fff;border:1px solid var(--line);border-radius:14px;top:96px;color:var(--body)}
+.lf-viz .controls-title{font:800 20px Montserrat,sans-serif;color:var(--ink);letter-spacing:-.01em;border-color:var(--line)}
+.lf-viz .control-label{font:700 12px Montserrat,sans-serif;letter-spacing:.08em;color:var(--ink)}
+.lf-viz .size-btn,.lf-viz .viz-btn{border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:600 13px Inter,sans-serif;text-transform:none;letter-spacing:0}
+.lf-viz .size-btn:hover,.lf-viz .viz-btn:hover{border-color:#B9C3CF;color:var(--ink);background:#fff}
+.lf-viz .size-btn.active,.lf-viz .viz-btn.active{border-color:var(--navy);background:#EEF3F8;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);font-weight:700}
+.lf-viz .height-display{font-family:Montserrat,sans-serif;color:var(--ink)}
+.lf-viz .height-sub,.lf-viz .slider-labels{color:var(--muted)}
+.lf-viz .viz-slider{background:var(--line);height:4px;border-radius:2px}
+.lf-viz .viz-slider::-webkit-slider-thumb{background:var(--navy);border:3px solid #fff;box-shadow:0 0 0 1px var(--navy)}
+.lf-viz .viz-slider::-moz-range-thumb{background:var(--navy);border:3px solid #fff}
+.lf-viz .cta-box{background:var(--navy);border-radius:10px}
+.lf-viz .cta-btn{background:var(--amber);color:var(--navy);border-radius:8px;font:700 14px Montserrat,sans-serif;letter-spacing:0;text-transform:none;text-decoration:none}
+.lf-viz .cta-btn:hover{background:#FFBA1A}
+.lf-viz .viz-scene-wrap{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.lf-viz .ar-bar,.lf-viz .tips-box{background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--body)}
+.lf-viz .ar-btn{background:var(--navy);color:#fff;border-radius:8px;font:700 14px Montserrat,sans-serif;letter-spacing:0;text-transform:none}
+.lf-viz .ar-btn:hover{background:var(--navy-3)}
+.lf-viz .ar-note,.lf-viz .tip{color:var(--body)}
+.lf-viz .tips-title{color:var(--amber-ink);font:700 12px Montserrat,sans-serif;letter-spacing:.12em}
+.lf-viz .tip-dot{background:var(--amber)}
+
+</style>
 </head>
 <body>
+<div class="topbar"><div class="wrap">
+  <div class="hide-sm">Serving Augusta, Evans, Martinez &amp; Grovetown</div>
+  <div><span class="hide-sm">Call or text · </span><a href="tel:+17063609486"><b>(706) 360-9486</b></a></div>
+</div></div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Augusta Media Solutions home"><img src="images/ams-logo-header.png" alt="Augusta Media Solutions" width="301" height="56"></a>
+  <nav class="links" aria-label="Main">
+    <a href="index.html#services">Services</a>
+    <a href="tv-mounting.html#pricing">Pricing</a>
+    <a href="outdoor-movie.html">Movie Nights</a>
+    <a href="event-av.html">Event AV</a>
+    <a class="btn btn-navy btn-sm" href="tv-mounting.html#quote">Get a Quote</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><span></span></button>
+</div>
+<div class="mmenu" id="mmenu" hidden>
+  <a href="tv-mounting.html#quote">TV Mounting Quote</a>
+  <a href="tv-mounting.html#pricing">Pricing</a>
+  <a href="av-rental.html">AV Equipment Rental</a>
+  <a href="outdoor-movie.html">Outdoor Movie Nights</a>
+  <a href="event-av.html">Meeting &amp; Event AV</a>
+  <a href="tv-visualizer.html">TV Placement Visualizer</a>
+  <a href="warranty.html">Warranty</a>
+  <a class="btn btn-amber" href="tel:+17063609486">Call or Text (706) 360-9486</a>
+</div></header>
 
-<nav>
-  <a href="index.html" class="nav-logo"><img src="images/ams-mark-black-nav.png" alt="" height="20" style="vertical-align:-4px;margin-right:7px;"/>Augusta <span>Media</span> Solutions</a>
-  <a href="index.html" class="nav-back">Back to Home</a>
-</nav>
-
-<header class="page-header">
-  <h1>Meeting &amp; Event AV</h1>
-  <p>An on-site AV tech for your meeting, training, or presentation in Augusta. I bring the gear, set it up, run it, and pack it out — you focus on the room.</p>
-  <a href="#quote" class="header-cta">Book a Consultation</a>
-</header>
-
-<section>
-  <div class="wrap">
-    <div class="section-label">What's Covered</div>
-    <h2 class="section-title">Everything the room needs to work</h2>
-    <p class="section-sub">Built for small to mid-size meetings where the slides need to show, the mics need to work, and nobody wants to be the one fighting the projector.</p>
-    <div class="grid-3">
-      <div class="tile">
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="6" width="32" height="20" rx="2" stroke="#3791CB" stroke-width="2.5"/><line x1="20" y1="26" x2="20" y2="33" stroke="#3791CB" stroke-width="2.5"/><line x1="12" y1="34" x2="28" y2="34" stroke="#3791CB" stroke-width="2.5" stroke-linecap="round"/><path d="M11 20 L16 14 L21 18 L29 11" stroke="#3791CB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>Presentation &amp; Display</h3>
-        <ul>
-          <li>Projector with 6ft or 12ft screen</li>
-          <li>TV on a rolling stand for smaller rooms</li>
-          <li>Laptop hookup tested before guests arrive</li>
-        </ul>
-      </div>
-      <div class="tile">
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="14" y="4" width="12" height="18" rx="6" stroke="#3791CB" stroke-width="2.5"/><path d="M9 18 a11 11 0 0 0 22 0" stroke="#3791CB" stroke-width="2.5" fill="none"/><line x1="20" y1="29" x2="20" y2="35" stroke="#3791CB" stroke-width="2.5"/><line x1="13" y1="35" x2="27" y2="35" stroke="#3791CB" stroke-width="2.5" stroke-linecap="round"/></svg>
-        <h3>Sound &amp; Microphones</h3>
-        <ul>
-          <li>Powered PA speakers sized to the room</li>
-          <li>Up to 6 wireless and 2 wired mics</li>
-          <li>Mixer so every speaker is heard evenly</li>
-        </ul>
-      </div>
-      <div class="tile">
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="12" r="7" stroke="#3791CB" stroke-width="2.5"/><path d="M6 35 c0-8 6-13 14-13 s14 5 14 13" stroke="#3791CB" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
-        <h3>On-Site Tech</h3>
-        <ul>
-          <li>Setup and sound check before start time</li>
-          <li>Stays through the event — mic handoffs, volume, slide issues</li>
-          <li>Full teardown when you're done</li>
-        </ul>
-      </div>
+<main>
+<div class="phero solo"><div class="wrap">
+    <div>
+      <a class="crumb" href="index.html">← Back to Home</a>
+      <div class="eyebrow">Meeting &amp; Event AV</div>
+      <h1>An on-site AV tech <em>for your meeting.</em></h1>
+      <p class="lead">For your meeting, training, or presentation in Augusta. I bring the gear, set it up, run it, and pack it out. You focus on the room.</p>
+      <div class="ctas"><a class="btn btn-amber" href="#quote">Book a Consultation</a><a class="btn btn-ghost" href="tel:+17063609486">Call (706) 360-9486</a></div>
     </div>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <div class="section-label">Good Fit For</div>
-    <h2 class="section-title">Meetings of all kinds</h2>
-    <p class="section-sub">Offices, churches, clubhouses, private dining rooms, rental homes, and event spaces across Augusta, Evans, Martinez, Grovetown, and Columbia County.</p>
-    <div class="fit-list">
-      <span class="fit-chip">Corporate meetings</span>
-      <span class="fit-chip">Trainings &amp; workshops</span>
-      <span class="fit-chip">Presentations &amp; seminars</span>
-      <span class="fit-chip">Banquets &amp; award dinners</span>
-      <span class="fit-chip">Church &amp; ministry events</span>
-      <span class="fit-chip">Board &amp; association meetings</span>
-      <span class="fit-chip feature">Tournament-week hospitality houses</span>
+  </div></div>
+
+  <section><div class="wrap">
+    <div class="head"><div class="kicker">What's covered</div><h2>Everything the room needs to work</h2><p>Built for small to mid-size meetings where the slides need to show, the mics need to work, and nobody wants to be the one fighting the projector.</p></div>
+    <div class="grid3">
+      <div class="box"><h3>Presentation &amp; display</h3><ul class="checks"><li>Projector with 6 ft or 12 ft screen</li><li>TV on a rolling stand for smaller rooms</li><li>Laptop hookup tested before guests arrive</li></ul></div>
+      <div class="box"><h3>Sound &amp; microphones</h3><ul class="checks"><li>Powered PA speakers sized to the room</li><li>Up to 6 wireless and 2 wired mics</li><li>Mixer so every speaker is heard evenly</li></ul></div>
+      <div class="box"><h3>On-site tech</h3><ul class="checks"><li>Setup and sound check before start time</li><li>Stays through the event: mic handoffs, volume, slide issues</li><li>Full teardown when you're done</li></ul></div>
     </div>
+  </div></section>
 
-    <div style="margin-top:56px;">
-      <div class="section-label">How It Works</div>
-      <h2 class="section-title" style="margin-bottom:28px;">Four steps, one contact</h2>
-      <div class="steps">
-        <div class="step-item"><h4>Send your details</h4><p>Date, venue, headcount, and what you have in mind.</p></div>
-        <div class="step-item"><h4>Quick consultation</h4><p>We talk through the room, the schedule, and what needs to happen.</p></div>
-        <div class="step-item"><h4>Written estimate</h4><p>Everything your event needs, in writing, before you commit.</p></div>
-        <div class="step-item"><h4>Show day</h4><p>Setup and sound check before guests arrive, on site through the end, then full teardown.</p></div>
-      </div>
+  <section class="alt"><div class="wrap">
+    <div class="head"><div class="kicker">Good fit for</div><h2>Meetings of all kinds</h2><p>Offices, churches, clubhouses, private dining rooms, rental homes, and event spaces across Augusta, Evans, Martinez, Grovetown, and Columbia County.</p></div>
+    <div class="chips" style="display:flex;flex-wrap:wrap;gap:8px"><span class="tagline" style="font-size:13px;text-transform:none;letter-spacing:0;padding:8px 14px;background:#fff;border:1px solid var(--line)">Corporate meetings</span><span class="tagline" style="font-size:13px;text-transform:none;letter-spacing:0;padding:8px 14px;background:#fff;border:1px solid var(--line)">Trainings &amp; workshops</span><span class="tagline" style="font-size:13px;text-transform:none;letter-spacing:0;padding:8px 14px;background:#fff;border:1px solid var(--line)">Presentations &amp; seminars</span><span class="tagline" style="font-size:13px;text-transform:none;letter-spacing:0;padding:8px 14px;background:#fff;border:1px solid var(--line)">Banquets &amp; award dinners</span><span class="tagline" style="font-size:13px;text-transform:none;letter-spacing:0;padding:8px 14px;background:#fff;border:1px solid var(--line)">Church &amp; ministry events</span><span class="tagline" style="font-size:13px;text-transform:none;letter-spacing:0;padding:8px 14px;background:#fff;border:1px solid var(--line)">Board &amp; association meetings</span><span class="tagline" style="font-size:13px;text-transform:none;letter-spacing:0;padding:8px 14px;background:#fff;border:1px solid var(--line)">Tournament-week hospitality houses</span></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="head"><div class="kicker">How it works</div><h2>Four steps, one contact</h2></div>
+    <div class="hsteps s4">
+      <div class="hstep"><h3>Send your details</h3><p>Date, venue, headcount, and what you have in mind.</p></div>
+      <div class="hstep"><h3>Quick consultation</h3><p>We talk through the room, the schedule, and what needs to happen.</p></div>
+      <div class="hstep"><h3>Written estimate</h3><p>Everything your event needs, in writing, before you commit.</p></div>
+      <div class="hstep"><h3>Show day</h3><p>Setup and sound check before guests arrive, on site through the end, then full teardown.</p></div>
     </div>
+    <p style="margin-top:28px;font-size:15px">Just need the equipment, no tech? <a class="inline" href="av-rental.html">Rent AV equipment instead →</a></p>
+  </div></section>
 
-    <p class="alt-link">Just need the equipment, no tech? <a href="av-rental.html">Rent AV equipment instead →</a></p>
-  </div>
-</section>
-
+  <div class="fzone">
+<div class="lf lf-event">
 <section id="quote" style="background:#fff;">
   <div class="wrap">
     <div class="form-card">
@@ -284,12 +349,6 @@
     </div>
   </div>
 </section>
-
-<footer>
-  <a href="index.html" class="footer-logo">Augusta <span>Media</span> Solutions</a>
-  <div class="footer-copy">© 2026 Augusta Media Solutions. All rights reserved. &nbsp;·&nbsp; <a href="privacy-policy.html" style="color:inherit;">Privacy Policy</a></div>
-</footer>
-
 <script>
   const needs = new Set();
   document.querySelectorAll('#needs .chip').forEach(btn => {
@@ -368,30 +427,30 @@
     }
   });
 </script>
+</div>
+  </div>
+</main>
+<footer><div class="wrap">
+  <div class="ftop">
+    <div><div class="flogo"><img src="images/ams-logo-footer.png" alt="Augusta Media Solutions, Residential &amp; Commercial AV Solutions" width="900" height="168"></div><p>Augusta Media Solutions LLC<br><a href="tel:+17063609486">(706) 360-9486</a><br><a href="mailto:shawn@augustamediasolutions.com">shawn@augustamediasolutions.com</a></p></div>
+    <div><h4>Services</h4><ul><li><a href="tv-mounting.html">TV Mounting</a></li><li><a href="tv-mounting.html">Cable Management</a></li><li><a href="outdoor-movie.html">Outdoor Movie Nights</a></li><li><a href="av-rental.html">AV Rental</a></li><li><a href="event-av.html">Meeting &amp; Event AV</a></li><li><a href="tv-visualizer.html">TV Placement Visualizer</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="tv-mounting.html#pricing">Pricing</a></li><li><a href="warranty.html">Warranty</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="https://g.page/r/CWi66aTy6S-EEBE/review" target="_blank" rel="noopener">Leave a Google Review</a></li><li><a href="https://www.facebook.com/augustamediasolutions/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+  </div>
+  <div class="fbot"><div>© 2026 Augusta Media Solutions LLC</div><div>Insured · Augusta, GA &amp; surrounding areas</div></div>
+</div></footer>
+<div class="callbar"><a class="btn btn-navy" href="tel:+17063609486">Call or Text</a><a class="btn btn-amber" href="tv-mounting.html#quote">Get a Quote</a></div>
+<script>
+(function(){
+  var b = document.getElementById('burger'), m = document.getElementById('mmenu');
+  if (!b || !m) return;
+  b.addEventListener('click', function(){
+    var open = m.hidden; m.hidden = !open;
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  m.addEventListener('click', function(e){ if (e.target.closest('a')) { m.hidden = true; b.setAttribute('aria-expanded','false'); } });
+})();
+</script>
 
-<!-- Call / text button -->
-<a class="ams-call" href="tel:+17063609486" aria-label="Call or text Augusta Media Solutions at (706) 360-9486">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
-  <span class="ams-call-num">(706) 360-9486</span>
-</a>
-<style>
-  .ams-call {
-    position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 999;
-    display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px;
-    background: #3791CB; color: #fff; text-decoration: none; border: 2px solid #fff;
-    font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.02em;
-    box-shadow: 4px 4px 0 #1a1a1a; transition: transform .15s, box-shadow .15s;
-  }
-  .ams-call:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 #1a1a1a; }
-  .ams-call:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 2px; }
-  @media (max-width: 640px) {
-    .ams-call { left: 0; right: 0; bottom: 0; justify-content: center; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-      border: none; border-top: 2px solid #fff; box-shadow: 0 -4px 16px rgba(0,0,0,0.18); font-size: 16px; }
-    .ams-call:hover { transform: none; box-shadow: 0 -4px 16px rgba(0,0,0,0.18); }
-    .ams-call-num::before { content: 'Call or Text '; font-weight: 500; }
-    body { padding-bottom: calc(46px + env(safe-area-inset-bottom, 0px)) !important; }
-  }
-  @media print { .ams-call { display: none; } }
-</style>
 </body>
 </html>

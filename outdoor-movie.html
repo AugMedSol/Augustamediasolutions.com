@@ -20,665 +20,11 @@
 <meta name="twitter:title" content="Outdoor Movie Night Setup | Augusta Media Solutions"/>
 <meta name="twitter:description" content="Augusta's only outdoor movie night setup service. 12ft and 20ft inflatable screens, powerful audio, full setup and delivery. Starting at $499."/>
 <meta name="twitter:image" content="https://augustamediasolutions.com/images/hero-bg.jpg"/>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --blue: #3791CB;
-      --blue-dark: #1f6fa8;
-      --night: #0a0d12;
-      --night-mid: #12161e;
-      --night-soft: #1c2230;
-      --star: #f0e68c;
-      --white: #ffffff;
-      --gray: #8a9ab0;
-      --light: #e8edf3;
-      --font-display: 'Bebas Neue', sans-serif;
-      --font-body: 'DM Sans', sans-serif;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--night);
-      color: var(--white);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem 2rem;
-      background: rgba(10, 13, 18, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(55, 145, 203, 0.15);
-    }
-
-    .nav-logo {
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-      letter-spacing: 0.05em;
-      color: var(--white);
-      text-decoration: none;
-    }
-
-    .nav-logo span { color: var(--blue); }
-
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      color: var(--gray);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--white); }
-
-    .nav-cta {
-      background: var(--blue);
-      color: var(--white) !important;
-      padding: 0.5rem 1.2rem;
-      border-radius: 4px;
-      font-weight: 600 !important;
-    }
-    .nav-cta:hover { background: var(--blue-dark); color: var(--white) !important; }
-
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 7rem 1.5rem 4rem;
-      position: relative;
-      overflow: hidden;
-      background: var(--night);
-    }
-
-    /* Starfield */
-    .stars {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .star-dot {
-      position: absolute;
-      width: 2px;
-      height: 2px;
-      background: var(--white);
-      border-radius: 50%;
-      opacity: 0;
-      animation: twinkle var(--dur, 3s) var(--delay, 0s) infinite;
-    }
-
-    @keyframes twinkle {
-      0%, 100% { opacity: 0; }
-      50% { opacity: var(--max-op, 0.7); }
-    }
-
-    /* Screen glow illustration */
-    .screen-glow {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(700px, 90vw);
-      height: 320px;
-      background: radial-gradient(ellipse at 50% 100%, rgba(55, 145, 203, 0.18) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-eyebrow {
-      font-family: var(--font-body);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--blue);
-      margin-bottom: 1.2rem;
-    }
-
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(3.2rem, 9vw, 7.5rem);
-      line-height: 0.95;
-      letter-spacing: 0.02em;
-      color: var(--white);
-      margin-bottom: 1.5rem;
-    }
-
-    .hero h1 em {
-      font-style: normal;
-      color: var(--blue);
-    }
-
-    .hero-sub {
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
-      color: var(--gray);
-      max-width: 560px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.7;
-    }
-
-    .hero-stat-row {
-      display: flex;
-      gap: 2.5rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 3rem;
-    }
-
-    .hero-stat {
-      text-align: center;
-    }
-
-    .hero-stat .num {
-      font-family: var(--font-display);
-      font-size: 2.8rem;
-      line-height: 1;
-      color: var(--white);
-    }
-
-    .hero-stat .num span { color: var(--blue); }
-
-    .hero-stat .label {
-      font-size: 0.78rem;
-      color: var(--gray);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-top: 0.2rem;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      background: var(--blue);
-      color: var(--white);
-      font-family: var(--font-body);
-      font-size: 1rem;
-      font-weight: 600;
-      padding: 0.9rem 2.2rem;
-      border-radius: 4px;
-      text-decoration: none;
-      transition: background 0.2s, transform 0.15s;
-      margin-right: 1rem;
-    }
-    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
-
-    .btn-ghost {
-      display: inline-block;
-      color: var(--white);
-      font-family: var(--font-body);
-      font-size: 1rem;
-      font-weight: 500;
-      padding: 0.9rem 2.2rem;
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 4px;
-      text-decoration: none;
-      transition: border-color 0.2s, transform 0.15s;
-    }
-    .btn-ghost:hover { border-color: var(--blue); transform: translateY(-1px); }
-
-    /* ── SECTIONS ── */
-    section { padding: 5rem 1.5rem; }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-    }
-
-    .section-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--blue);
-      margin-bottom: 0.75rem;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.05;
-      letter-spacing: 0.02em;
-      margin-bottom: 1rem;
-    }
-
-    .section-body {
-      color: var(--gray);
-      font-size: 1.05rem;
-      max-width: 580px;
-      line-height: 1.75;
-    }
-
-    /* ── RANGE SECTION ── */
-    .range-section {
-      background: var(--night-mid);
-      border-top: 1px solid rgba(55,145,203,0.1);
-      border-bottom: 1px solid rgba(55,145,203,0.1);
-    }
-
-    .range-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-
-    .range-visual {
-      position: relative;
-      background: var(--night-soft);
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid rgba(55,145,203,0.2);
-      padding: 1rem;
-    }
-
-    .range-visual svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* ── SCREENS GRID ── */
-    .screens-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-
-    .screen-card {
-      background: var(--night-mid);
-      border: 1px solid rgba(55,145,203,0.15);
-      border-radius: 8px;
-      padding: 2rem;
-      position: relative;
-      transition: border-color 0.2s;
-    }
-
-    .screen-card:hover { border-color: rgba(55,145,203,0.5); }
-
-    .screen-card.featured {
-      border-color: var(--blue);
-      background: linear-gradient(135deg, rgba(55,145,203,0.08) 0%, var(--night-mid) 100%);
-    }
-
-    .screen-badge {
-      position: absolute;
-      top: -1px;
-      right: 1.5rem;
-      background: var(--blue);
-      color: var(--white);
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.25rem 0.7rem;
-      border-radius: 0 0 4px 4px;
-    }
-
-    .screen-size {
-      font-family: var(--font-display);
-      font-size: 3.5rem;
-      line-height: 1;
-      color: var(--white);
-      margin-bottom: 0.25rem;
-    }
-
-    .screen-size span { color: var(--blue); font-size: 2rem; }
-
-    .screen-desc {
-      color: var(--gray);
-      font-size: 0.9rem;
-      margin-bottom: 1.5rem;
-      line-height: 1.6;
-    }
-
-    .screen-fits {
-      font-size: 0.85rem;
-      color: var(--light);
-      font-weight: 500;
-    }
-
-    /* ── WHAT'S INCLUDED ── */
-    .includes-section { background: var(--night); }
-
-    .includes-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-
-    .include-item {
-      background: var(--night-mid);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 8px;
-      padding: 1.75rem;
-    }
-
-    .include-icon {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-    }
-
-    .include-title {
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-      letter-spacing: 0.03em;
-      margin-bottom: 0.5rem;
-    }
-
-    .include-desc {
-      font-size: 0.9rem;
-      color: var(--gray);
-      line-height: 1.65;
-    }
-
-    /* ── HOW IT WORKS ── */
-    .how-section { background: var(--night-mid); }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
-      margin-top: 3rem;
-      position: relative;
-    }
-
-    .steps::before {
-      content: '';
-      position: absolute;
-      top: 2rem;
-      left: calc(12.5% + 1rem);
-      right: calc(12.5% + 1rem);
-      height: 1px;
-      background: linear-gradient(to right, var(--blue), rgba(55,145,203,0.2));
-      pointer-events: none;
-    }
-
-    .step {
-      text-align: center;
-      padding: 1.5rem 1rem;
-    }
-
-    .step-num {
-      width: 3.5rem;
-      height: 3.5rem;
-      border-radius: 50%;
-      background: var(--night);
-      border: 1px solid var(--blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      color: var(--blue);
-      margin: 0 auto 1.2rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .step-title {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      letter-spacing: 0.03em;
-      margin-bottom: 0.5rem;
-    }
-
-    .step-desc {
-      font-size: 0.85rem;
-      color: var(--gray);
-      line-height: 1.6;
-    }
-
-    /* ── PRICING ── */
-    .pricing-section { background: var(--night); }
-
-    .pricing-card {
-      max-width: 540px;
-      margin: 3rem auto 0;
-      background: var(--night-mid);
-      border: 1px solid var(--blue);
-      border-radius: 12px;
-      padding: 3rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .pricing-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at 50% 0%, rgba(55,145,203,0.1) 0%, transparent 60%);
-      pointer-events: none;
-    }
-
-    .pricing-price {
-      font-family: var(--font-display);
-      font-size: 5rem;
-      line-height: 1;
-      color: var(--white);
-      margin-bottom: 0.25rem;
-    }
-
-    .pricing-price sup {
-      font-size: 2.5rem;
-      vertical-align: super;
-      color: var(--blue);
-    }
-
-    .pricing-label {
-      font-size: 0.85rem;
-      color: var(--gray);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 2rem;
-    }
-
-    .pricing-includes {
-      list-style: none;
-      text-align: left;
-      margin-bottom: 2rem;
-    }
-
-    .pricing-includes li {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
-      padding: 0.6rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-      font-size: 0.95rem;
-      color: var(--light);
-    }
-
-    .pricing-includes li:last-child { border-bottom: none; }
-
-    .check {
-      color: var(--blue);
-      font-weight: 700;
-      flex-shrink: 0;
-      margin-top: 0.1rem;
-    }
-
-    .pricing-note {
-      font-size: 0.82rem;
-      color: var(--gray);
-      margin-top: 1.5rem;
-      line-height: 1.6;
-    }
-
-    /* ── FAQ ── */
-    .faq-section { background: var(--night-mid); }
-
-    .faq-list {
-      margin-top: 3rem;
-      max-width: 720px;
-    }
-
-    .faq-item {
-      border-bottom: 1px solid rgba(255,255,255,0.07);
-      padding: 1.5rem 0;
-    }
-
-    .faq-q {
-      font-weight: 600;
-      font-size: 1rem;
-      margin-bottom: 0.6rem;
-      color: var(--white);
-    }
-
-    .faq-a {
-      color: var(--gray);
-      font-size: 0.95rem;
-      line-height: 1.7;
-    }
-
-    /* ── CTA BANNER ── */
-    .cta-section {
-      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
-      padding: 5rem 1.5rem;
-      text-align: center;
-    }
-
-    .cta-section h2 {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      letter-spacing: 0.02em;
-      margin-bottom: 1rem;
-    }
-
-    .cta-section p {
-      font-size: 1.05rem;
-      opacity: 0.85;
-      margin-bottom: 2.5rem;
-      max-width: 480px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .btn-white {
-      display: inline-block;
-      background: var(--white);
-      color: var(--blue-dark);
-      font-family: var(--font-body);
-      font-size: 1rem;
-      font-weight: 700;
-      padding: 0.9rem 2.4rem;
-      border-radius: 4px;
-      text-decoration: none;
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
-
-    /* ── FOOTER ── */
-    footer {
-      background: var(--night);
-      border-top: 1px solid rgba(255,255,255,0.07);
-      padding: 2rem 1.5rem;
-      text-align: center;
-      color: var(--gray);
-      font-size: 0.85rem;
-    }
-
-    footer a { color: var(--blue); text-decoration: none; }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 768px) {
-      nav { padding: 0.85rem 1.25rem; }
-      .nav-links { display: none; }
-
-      .range-inner { grid-template-columns: 1fr; gap: 2rem; }
-      .screens-grid { grid-template-columns: 1fr; }
-      .includes-grid { grid-template-columns: 1fr; }
-      .steps { grid-template-columns: 1fr 1fr; }
-      .steps::before { display: none; }
-
-      .pricing-card { padding: 2rem 1.5rem; }
-      .hero-stat-row { gap: 1.5rem; }
-
-      .btn-primary, .btn-ghost { display: block; margin: 0.5rem auto; max-width: 280px; text-align: center; }
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('images/hero-bg.jpg');
-      background-size: cover;
-      background-position: center 30%;
-      opacity: 0.3;
-      z-index: 0;
-    }
-
-    .hero-bg-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom, rgba(10,13,18,0.4) 0%, rgba(10,13,18,0.15) 40%, rgba(10,13,18,0.9) 100%);
-      z-index: 0;
-    }
-
-    .hero .stars,
-    .hero .screen-glow,
-    .hero-eyebrow,
-    .hero h1,
-    .hero-sub,
-    .hero-stat-row,
-    .hero > div:last-child {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ── PHOTO GALLERY ── */
-    .gallery-section {
-      background: var(--night);
-      padding: 5rem 1.5rem;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
-      margin-top: 2.5rem;
-    }
-
-    .gallery-img {
-      width: 100%;
-      aspect-ratio: 16/10;
-      object-fit: cover;
-      border-radius: 6px;
-      display: block;
-      transition: transform 0.2s, opacity 0.2s;
-      border: 1px solid rgba(55,145,203,0.1);
-    }
-
-    .gallery-img:hover {
-      transform: scale(1.02);
-      opacity: 0.9;
-    }
-
-    @media (max-width: 768px) {
-      .gallery-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .star-dot { animation: none; opacity: 0.3; }
-      * { transition-duration: 0s !important; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+
+  
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-10895429405"></script>
 <script>
@@ -687,298 +33,181 @@
   gtag('js', new Date());
   gtag('config', 'AW-10895429405');
 </script>
+<link rel="stylesheet" href="css/site.css?v=67650a17"/>
+<style>
+
+  .mv-hero{background:#0A1626;color:#C9D5E3}
+  .mv-hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding-top:64px;padding-bottom:70px}
+  .mv-hero .wrap>*{min-width:0}
+  .mv-hero h1{color:#fff;font-size:52px;line-height:1.04;font-weight:800;margin-bottom:16px}
+  .mv-hero h1 em{font-style:normal;color:var(--amber)}
+  .mv-hero p.lead{font-size:18px;margin-bottom:26px;max-width:520px}
+  .mv-hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+  .split img{width:100%;border-radius:14px;display:block}
+  .screens{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .scr{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:#fff;position:relative}
+  .scr.feat{border:2px solid var(--navy)}
+  .scr .pop{position:absolute;top:-12px;left:24px;background:var(--navy);color:var(--amber);font:700 11px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+  .scr .sz{font:800 52px Montserrat,sans-serif;color:var(--ink);line-height:1}
+  .scr .sz small{font-size:20px;color:var(--muted)}
+  .scr p{margin:12px 0}
+  .scr .fit{font:700 13px Montserrat,sans-serif;color:var(--amber-ink)}
+  .mgal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .mgal img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r);display:block}
+  .price{max-width:560px;margin:0 auto;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:32px;text-align:left}
+  .price .amt{font:800 60px Montserrat,sans-serif;color:var(--ink);line-height:1}
+  .price .sub{font:700 13px Montserrat,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:6px 0 20px}
+  .price .btn{width:100%;margin-top:24px}
+  .price .fine{text-align:center}
+  @media (max-width: 900px){ .mv-hero .wrap,.split{grid-template-columns:1fr} }
+  @media (max-width: 640px){
+    .mv-hero .wrap{padding-top:36px;padding-bottom:44px;gap:28px}
+    .mv-hero h1{font-size:36px}
+    .screens,.mgal{grid-template-columns:1fr}
+    .price{padding:24px}
+  }
+
+</style>
 </head>
 <body>
-
-  <!-- NAV -->
-  <nav>
-    <a href="index.html" class="nav-logo"><img src="images/ams-mark-white-nav.png" alt="" height="20" style="vertical-align:-4px;margin-right:7px;"/>Augusta <span>Media</span> Solutions</a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="tv-mounting.html">TV Mounting</a></li>
-      <li><a href="av-rental.html">AV Rentals</a></li>
-      <li><a href="outdoor-movie-quote.html" class="nav-cta">Get a Quote</a></li>
-    </ul>
+<div class="topbar"><div class="wrap">
+  <div class="hide-sm">Serving Augusta, Evans, Martinez &amp; Grovetown</div>
+  <div><span class="hide-sm">Call or text · </span><a href="tel:+17063609486"><b>(706) 360-9486</b></a></div>
+</div></div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Augusta Media Solutions home"><img src="images/ams-logo-header.png" alt="Augusta Media Solutions" width="301" height="56"></a>
+  <nav class="links" aria-label="Main">
+    <a href="index.html#services">Services</a>
+    <a href="tv-mounting.html#pricing">Pricing</a>
+    <a href="outdoor-movie.html">Movie Nights</a>
+    <a href="event-av.html">Event AV</a>
+    <a class="btn btn-navy btn-sm" href="tv-mounting.html#quote">Get a Quote</a>
   </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><span></span></button>
+</div>
+<div class="mmenu" id="mmenu" hidden>
+  <a href="tv-mounting.html#quote">TV Mounting Quote</a>
+  <a href="tv-mounting.html#pricing">Pricing</a>
+  <a href="av-rental.html">AV Equipment Rental</a>
+  <a href="outdoor-movie.html">Outdoor Movie Nights</a>
+  <a href="event-av.html">Meeting &amp; Event AV</a>
+  <a href="tv-visualizer.html">TV Placement Visualizer</a>
+  <a href="warranty.html">Warranty</a>
+  <a class="btn btn-amber" href="tel:+17063609486">Call or Text (706) 360-9486</a>
+</div></header>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-bg-overlay"></div>
-    <div class="stars" id="stars"></div>
-    <div class="screen-glow"></div>
-
-    <p class="hero-eyebrow">Augusta's Only Outdoor Movie Setup Service</p>
-    <h1>Your Backyard.<br><em>Big Screen.</em><br>One Call.</h1>
-    <p class="hero-sub">We show up before sundown, set everything up, get the movie rolling — then let you enjoy the night. Starting at $499.</p>
-
-    <div class="hero-stat-row">
-      <div class="hero-stat">
-        <div class="num">20<span>ft</span></div>
-        <div class="label">Largest Screen</div>
-      </div>
-      <div class="hero-stat">
-        <div class="num">6<span>+</span></div>
-        <div class="label">Years Running</div>
-      </div>
-      <div class="hero-stat">
-        <div class="num">$<span>499</span></div>
-        <div class="label">Starting Price</div>
-      </div>
-    </div>
-
+<main>
+<section class="mv-hero" style="padding:0"><div class="wrap">
     <div>
-      <a href="outdoor-movie-quote.html" class="btn-primary">Book Your Night</a>
-      <a href="#how-it-works" class="btn-ghost">See How It Works</a>
+      <div class="eyebrow">Augusta's only outdoor movie setup service</div>
+      <h1>Your backyard.<br>Big screen.<br><em>One call.</em></h1>
+      <p class="lead">We show up before sundown, set everything up, get the movie rolling, then let you enjoy the night. Starting at $499.</p>
+      <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px"><a class="btn btn-amber" href="outdoor-movie-quote.html">Book Your Night</a><a class="btn btn-ghost" href="#how">See How It Works</a></div>
+      <div class="proof"><div><b>20 ft</b>largest screen</div><div><b>6+ yrs</b>running</div><div><b>$499</b>starting price</div></div>
     </div>
-  </section>
+    <img src="images/movie-wine-walk.jpg" alt="Inflatable movie screen set up for an evening event at an outdoor amphitheater">
+  </div></section>
 
-  <!-- RANGE SECTION -->
-  <section class="range-section">
-    <div class="container">
-      <div class="range-inner">
-        <div>
-          <p class="section-label">Built for Big Crowds</p>
-          <h2 class="section-title">Visible & Audible Across a Little League Field</h2>
-          <p class="section-body">Our screens and speakers aren't backyard toys. The picture is clear and the sound carries — easily covering the distance from home plate to the outfield fence. Backyards, parks, parking lots, and event spaces all work.</p>
-        </div>
-        <div class="range-visual">
-          <img src="images/little-league-visual.jpg" alt="Crowd watching outdoor movie from across a large field" style="width:100%;border-radius:6px;display:block;object-fit:cover;max-height:380px;" />
-        </div>
-        </div>
-      </div>
+  <section><div class="wrap split">
+    <div>
+      <div class="kicker">Built for big crowds</div>
+      <h2 style="font-size:36px;font-weight:800;line-height:1.12;margin-bottom:14px">Visible and audible across a Little League field</h2>
+      <p style="font-size:17px;color:var(--muted)">Our screens and speakers aren't backyard toys. The picture is clear and the sound carries, easily covering the distance from home plate to the outfield fence. Backyards, parks, parking lots, and event spaces all work.</p>
     </div>
-  </section>
+    <img src="images/little-league-visual.jpg" alt="Crowd watching an outdoor movie from across a large field">
+  </div></section>
 
-  <!-- SCREENS -->
-  <section class="includes-section">
-    <div class="container">
-      <p class="section-label">Two Screen Options</p>
-      <h2 class="section-title">We Bring the Right Setup for Your Event</h2>
-      <p class="section-body">Both screens are inflatable, quick to set up, and built for outdoor use. Tell us your crowd size and we'll recommend the right fit — no upcharge either way.</p>
-
-      <div class="screens-grid">
-        <div class="screen-card">
-          <div class="screen-size">12<span>ft</span></div>
-          <p class="screen-desc">Perfect for backyard birthday parties, family movie nights, and intimate gatherings. Big enough to wow, compact enough for tighter spaces.</p>
-          <p class="screen-fits">Great for: Up to ~75 guests</p>
-        </div>
-        <div class="screen-card featured">
-          <div class="screen-badge">Most Popular</div>
-          <div class="screen-size">20<span>ft</span></div>
-          <p class="screen-desc">Our flagship screen. Ideal for community events, HOA gatherings, large birthday parties, and any event where you want a true cinema feel outdoors.</p>
-          <p class="screen-fits">Great for: 75–200+ guests</p>
-        </div>
-      </div>
+  <section class="alt"><div class="wrap">
+    <div class="head"><div class="kicker">Two screen options</div><h2>The right setup for your event</h2><p>Both screens are inflatable, quick to set up, and built for outdoor use. Tell us your crowd size and we'll recommend the right fit, with no upcharge either way.</p></div>
+    <div class="screens">
+      <div class="scr"><div class="sz">12 <small>ft</small></div><p>Perfect for backyard birthday parties, family movie nights, and smaller gatherings. Big enough to wow, compact enough for tighter spaces.</p><span class="fit">Great for: up to ~75 guests</span></div>
+      <div class="scr feat"><span class="pop">Most popular</span><div class="sz">20 <small>ft</small></div><p>Our flagship screen. Ideal for community events, HOA gatherings, large birthday parties, and any event where you want a true cinema feel outdoors.</p><span class="fit">Great for: 75–200+ guests</span></div>
     </div>
-  </section>
+  </div></section>
 
-  <!-- PHOTO GALLERY -->
-  <section class="gallery-section">
-    <div class="container">
-      <p class="section-label">Real Events</p>
-      <h2 class="section-title">See It in Action</h2>
-      <div class="gallery-grid">
-        <img src="images/gallery-1.jpg" class="gallery-img" alt="Crowd watching outdoor movie on large inflatable screen at dusk" />
-        <img src="images/gallery-2.jpg" class="gallery-img" alt="Outdoor movie night at sunset with audience seated in chairs" />
-        <img src="images/gallery-3.jpg" class="gallery-img" alt="Animated movie playing on inflatable screen at night with audience" />
-      </div>
+  <section><div class="wrap">
+    <div class="head"><div class="kicker">Real events</div><h2>See it in action</h2></div>
+    <div class="mgal">
+      <img src="images/gallery-1.jpg" alt="Crowd watching an outdoor movie on a large inflatable screen at dusk">
+      <img src="images/gallery-2.jpg" alt="Outdoor movie night at sunset with the audience seated in chairs">
+      <img src="images/gallery-3.jpg" alt="Animated movie playing on an inflatable screen at night">
     </div>
-  </section>
+  </div></section>
 
-  <!-- WHAT'S INCLUDED -->
-  <section style="background: var(--night-mid); padding: 5rem 1.5rem;">
-    <div class="container">
-      <p class="section-label">Everything Included</p>
-      <h2 class="section-title">Full Setup. Nothing to Figure Out.</h2>
-      <p class="section-body">We bring everything required for a complete outdoor cinema experience. You supply the WiFi connection and we handle the rest.</p>
-
-      <div class="includes-grid">
-        <div class="include-item">
-          <div class="include-icon">🎬</div>
-          <div class="include-title">Inflatable Screen</div>
-          <p class="include-desc">12ft or 20ft inflatable screen, staked and secured. Stakes to the ground so it's stable even with some wind.</p>
-        </div>
-        <div class="include-item">
-          <div class="include-icon">🔊</div>
-          <div class="include-title">Powered Speakers</div>
-          <p class="include-desc">15" powered speakers with enough output to fill an open outdoor space clearly. No tinny Bluetooth audio — real sound.</p>
-        </div>
-        <div class="include-item">
-          <div class="include-icon">📡</div>
-          <div class="include-title">Streaming Ready</div>
-          <p class="include-desc">Chromecast included. Connect to your WiFi and stream from Netflix, Disney+, YouTube, or any app you already use.</p>
-        </div>
-        <div class="include-item">
-          <div class="include-icon">💡</div>
-          <div class="include-title">Quality Projector</div>
-          <p class="include-desc">A bright, high-quality projector calibrated for outdoor use. The picture is sharp and visible even during the transition from dusk to dark.</p>
-        </div>
-        <div class="include-item">
-          <div class="include-icon">🔌</div>
-          <div class="include-title">Full Equipment Rig</div>
-          <p class="include-desc">Custom-built equipment table houses the projector, audio mixer, and power management. One clean, organized setup — no cable mess.</p>
-        </div>
-        <div class="include-item">
-          <div class="include-icon">🛠️</div>
-          <div class="include-title">Setup & Breakdown</div>
-          <p class="include-desc">We handle full setup before your event starts and return the following morning to break everything down. You don't lift a finger.</p>
-        </div>
-      </div>
+  <section class="dark"><div class="wrap">
+    <div class="head"><div class="kicker" style="color:var(--amber)">Everything included</div><h2>Full setup. Nothing to figure out.</h2><p>We bring everything for a complete outdoor cinema. You supply the WiFi connection and we handle the rest.</p></div>
+    <div class="grid3">
+      <div class="box"><h3>Inflatable screen</h3><p>12 ft or 20 ft inflatable screen, staked and secured so it's stable even with some wind.</p></div>
+      <div class="box"><h3>Powered speakers</h3><p>15" powered speakers with enough output to fill an open outdoor space clearly. Real sound, not Bluetooth.</p></div>
+      <div class="box"><h3>Streaming ready</h3><p>Chromecast included. Connect to your WiFi and stream from Netflix, Disney+, YouTube, or any app you already use.</p></div>
+      <div class="box"><h3>Quality projector</h3><p>A bright projector set up for outdoor use. The picture stays sharp through the transition from dusk to dark.</p></div>
+      <div class="box"><h3>Full equipment rig</h3><p>Custom-built equipment table holds the projector, audio mixer, and power management. One clean, organized setup.</p></div>
+      <div class="box"><h3>Setup &amp; breakdown</h3><p>Full setup before your event starts, and we return the next morning to break everything down.</p></div>
     </div>
-  </section>
+  </div></section>
 
-  <!-- HOW IT WORKS -->
-  <section class="how-section" id="how-it-works">
-    <div class="container">
-      <p class="section-label">The Process</p>
-      <h2 class="section-title">Simple From Start to Finish</h2>
-
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-title">Book Online</div>
-          <p class="step-desc">Fill out our quick quote form with your event date, location, and estimated guest count.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-title">We Set Up</div>
-          <p class="step-desc">We arrive before sundown, set up the full system, and get the movie started for your guests.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-title">Enjoy the Night</div>
-          <p class="step-desc">Your only job: bring the people and the WiFi. When the movie ends, simply unplug and bring the equipment table inside.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <div class="step-title">We Pick Up</div>
-          <p class="step-desc">We return the next morning to handle full breakdown and pickup. Nothing left for you to deal with.</p>
-        </div>
-      </div>
+  <section id="how"><div class="wrap">
+    <div class="head"><div class="kicker">The process</div><h2>Simple from start to finish</h2></div>
+    <div class="hsteps s4">
+      <div class="hstep"><h3>Book online</h3><p>Fill out the quick form with your event date, location, and estimated guest count.</p></div>
+      <div class="hstep"><h3>We set up</h3><p>We arrive before sundown, set up the full system, and get the movie started.</p></div>
+      <div class="hstep"><h3>Enjoy the night</h3><p>Your only job: bring the people and the WiFi. When the movie ends, unplug and bring the equipment table inside.</p></div>
+      <div class="hstep"><h3>We pick up</h3><p>We return the next morning for full breakdown and pickup.</p></div>
     </div>
-  </section>
+  </div></section>
 
-  <!-- PRICING -->
-  <section class="pricing-section">
-    <div class="container">
-      <p class="section-label">Pricing</p>
-      <h2 class="section-title">Straightforward. No Surprises.</h2>
-
-      <div class="pricing-card">
-        <div class="pricing-price"><sup>$</sup>499</div>
-        <div class="pricing-label">Flat Rate · Any Screen Size</div>
-
-        <ul class="pricing-includes">
-          <li><span class="check">✓</span> 12ft or 20ft inflatable screen (we recommend based on your crowd)</li>
-          <li><span class="check">✓</span> High-quality outdoor projector</li>
-          <li><span class="check">✓</span> 15" powered speakers</li>
-          <li><span class="check">✓</span> Chromecast for streaming (you provide WiFi)</li>
-          <li><span class="check">✓</span> Audio mixer & full equipment rig</li>
-          <li><span class="check">✓</span> Full setup before your event</li>
-          <li><span class="check">✓</span> Next-morning breakdown & pickup</li>
-          <li><span class="check">✓</span> Military discount available</li>
-        </ul>
-
-        <a href="outdoor-movie-quote.html" class="btn-primary" style="display:block; text-align:center;">Check Your Date</a>
-
-        <p class="pricing-note">Events within 25 miles of Augusta, GA. Travel fees apply for locations beyond 25 miles — contact us and we'll give you a straight answer on the total.</p>
-      </div>
+  <section class="alt"><div class="wrap">
+    <div class="head" style="text-align:center;margin-left:auto;margin-right:auto"><div class="kicker">Pricing</div><h2>Straightforward. No surprises.</h2></div>
+    <div class="price">
+      <div class="amt">$499</div><div class="sub">Flat rate · any screen size</div>
+      <ul class="checks">
+        <li>12 ft or 20 ft inflatable screen (we recommend based on your crowd)</li><li>High-quality outdoor projector</li><li>15" powered speakers</li><li>Chromecast for streaming (you provide WiFi)</li><li>Audio mixer and full equipment rig</li><li>Full setup before your event</li><li>Next-morning breakdown and pickup</li><li>Military discount available</li>
+      </ul>
+      <a class="btn btn-amber" href="outdoor-movie-quote.html">Check Your Date</a>
+      <p class="fine">Events within 25 miles of Augusta, GA. Travel fees apply beyond 25 miles. Contact us and we'll give you a straight answer on the total.</p>
     </div>
-  </section>
+  </div></section>
 
-  <!-- FAQ -->
-  <section class="faq-section">
-    <div class="container">
-      <p class="section-label">Questions</p>
-      <h2 class="section-title">Good Things to Know</h2>
-
-      <div class="faq-list">
-        <div class="faq-item">
-          <p class="faq-q">What do I need to provide?</p>
-          <p class="faq-a">Just a WiFi connection for the Chromecast. We bring everything else. Make sure you have an outdoor outlet or extension cord accessible near the setup area.</p>
-        </div>
-        <div class="faq-item">
-          <p class="faq-q">What happens at the end of the night?</p>
-          <p class="faq-a">When your movie ends, just unplug the power from the equipment table and bring it inside for the night. The screen stays staked in the yard and the speakers can stay outside — we'll collect everything in the morning.</p>
-        </div>
-        <div class="faq-item">
-          <p class="faq-q">What can I stream?</p>
-          <p class="faq-a">Anything available on your streaming accounts — Netflix, Disney+, Amazon Prime, YouTube, and more. You control what plays from your phone or device.</p>
-        </div>
-        <div class="faq-item">
-          <p class="faq-q">What if it rains?</p>
-          <p class="faq-a">We'll work with you to reschedule. Weather can be unpredictable — reach out as soon as you know and we'll find a new date that works.</p>
-        </div>
-        <div class="faq-item">
-          <p class="faq-q">How far in advance should I book?</p>
-          <p class="faq-a">As soon as you know your date — especially for weekends and summer/fall evenings, which fill up quickly. We recommend at least a week out, though we'll always do our best on short notice.</p>
-        </div>
-        <div class="faq-item">
-          <p class="faq-q">Do you serve areas outside Augusta?</p>
-          <p class="faq-a">Yes — we serve Columbia County, Evans, Grovetown, and surrounding areas within 25 miles. Farther out is possible with a travel fee. Just ask.</p>
-        </div>
-      </div>
+  <section><div class="wrap">
+    <div class="head"><div class="kicker">Questions</div><h2>Good things to know</h2></div>
+    <div class="faq">
+      <details open><summary>What do I need to provide?</summary><p>Just a WiFi connection for the Chromecast. We bring everything else. Make sure you have an outdoor outlet or extension cord accessible near the setup area.</p></details>
+      <details><summary>What happens at the end of the night?</summary><p>When your movie ends, unplug the power from the equipment table and bring it inside for the night. The screen stays staked in the yard and the speakers can stay outside. We'll collect everything in the morning.</p></details>
+      <details><summary>What can I stream?</summary><p>Anything on your streaming accounts: Netflix, Disney+, Amazon Prime, YouTube, and more. You control what plays from your phone or device.</p></details>
+      <details><summary>What if it rains?</summary><p>We'll work with you to reschedule. Reach out as soon as you know and we'll find a new date that works.</p></details>
+      <details><summary>How far in advance should I book?</summary><p>As soon as you know your date, especially for weekends and summer/fall evenings, which fill up quickly. We recommend at least a week out, though we'll always do our best on short notice.</p></details>
+      <details><summary>Do you serve areas outside Augusta?</summary><p>Yes. We serve Columbia County, Evans, Grovetown, and surrounding areas within 25 miles. Farther out is possible with a travel fee. Just ask.</p></details>
     </div>
-  </section>
+  </div></section>
 
-  <!-- CTA -->
-  <section class="cta-section">
-    <div class="container">
-      <h2>Ready to Make It a Night to Remember?</h2>
-      <p>Check your date and get a quote in minutes. Augusta's only outdoor movie setup service — for 6 years and counting.</p>
-      <a href="outdoor-movie-quote.html" class="btn-white">Book Your Outdoor Movie Night</a>
-    </div>
-  </section>
+  <div class="ctaband"><div class="wrap">
+    <h2>Ready to make it a night to remember?</h2>
+    <p>Check your date and get a quote in minutes. Augusta's only outdoor movie setup service, 6 years and counting.</p>
+    <a class="btn btn-amber" href="outdoor-movie-quote.html">Book Your Outdoor Movie Night</a>
+  </div></div>
+</main>
+<footer><div class="wrap">
+  <div class="ftop">
+    <div><div class="flogo"><img src="images/ams-logo-footer.png" alt="Augusta Media Solutions, Residential &amp; Commercial AV Solutions" width="900" height="168"></div><p>Augusta Media Solutions LLC<br><a href="tel:+17063609486">(706) 360-9486</a><br><a href="mailto:shawn@augustamediasolutions.com">shawn@augustamediasolutions.com</a></p></div>
+    <div><h4>Services</h4><ul><li><a href="tv-mounting.html">TV Mounting</a></li><li><a href="tv-mounting.html">Cable Management</a></li><li><a href="outdoor-movie.html">Outdoor Movie Nights</a></li><li><a href="av-rental.html">AV Rental</a></li><li><a href="event-av.html">Meeting &amp; Event AV</a></li><li><a href="tv-visualizer.html">TV Placement Visualizer</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="tv-mounting.html#pricing">Pricing</a></li><li><a href="warranty.html">Warranty</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="https://g.page/r/CWi66aTy6S-EEBE/review" target="_blank" rel="noopener">Leave a Google Review</a></li><li><a href="https://www.facebook.com/augustamediasolutions/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+  </div>
+  <div class="fbot"><div>© 2026 Augusta Media Solutions LLC</div><div>Insured · Augusta, GA &amp; surrounding areas</div></div>
+</div></footer>
+<div class="callbar"><a class="btn btn-navy" href="tel:+17063609486">Call or Text</a><a class="btn btn-amber" href="tv-mounting.html#quote">Get a Quote</a></div>
+<script>
+(function(){
+  var b = document.getElementById('burger'), m = document.getElementById('mmenu');
+  if (!b || !m) return;
+  b.addEventListener('click', function(){
+    var open = m.hidden; m.hidden = !open;
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  m.addEventListener('click', function(e){ if (e.target.closest('a')) { m.hidden = true; b.setAttribute('aria-expanded','false'); } });
+})();
+</script>
 
-  <!-- FOOTER -->
-  <footer>
-    <p>© 2026 Augusta Media Solutions · Augusta, GA · <a href="index.html">Home</a> · <a href="tv-mounting.html">TV Mounting</a> · <a href="av-rental.html">AV Rentals</a> · <a href="privacy-policy.html">Privacy Policy</a></p>
-  </footer>
-
-  <!-- STARFIELD SCRIPT -->
-  <script>
-    const starsEl = document.getElementById('stars');
-    for (let i = 0; i < 120; i++) {
-      const s = document.createElement('div');
-      s.className = 'star-dot';
-      s.style.cssText = `
-        left: ${Math.random() * 100}%;
-        top: ${Math.random() * 100}%;
-        --dur: ${2 + Math.random() * 4}s;
-        --delay: ${Math.random() * 5}s;
-        --max-op: ${0.3 + Math.random() * 0.7};
-        width: ${Math.random() > 0.8 ? 3 : 2}px;
-        height: ${Math.random() > 0.8 ? 3 : 2}px;
-      `;
-      starsEl.appendChild(s);
-    }
-  </script>
-
-
-<!-- Call / text button -->
-<a class="ams-call" href="tel:+17063609486" aria-label="Call or text Augusta Media Solutions at (706) 360-9486">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
-  <span class="ams-call-num">(706) 360-9486</span>
-</a>
-<style>
-  .ams-call {
-    position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 999;
-    display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px;
-    background: #3791CB; color: #fff; text-decoration: none; border: 2px solid #fff;
-    font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.02em;
-    box-shadow: 4px 4px 0 #1a1a1a; transition: transform .15s, box-shadow .15s;
-  }
-  .ams-call:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 #1a1a1a; }
-  .ams-call:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 2px; }
-  @media (max-width: 640px) {
-    .ams-call { left: 0; right: 0; bottom: 0; justify-content: center; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-      border: none; border-top: 2px solid #fff; box-shadow: 0 -4px 16px rgba(0,0,0,0.18); font-size: 16px; }
-    .ams-call:hover { transform: none; box-shadow: 0 -4px 16px rgba(0,0,0,0.18); }
-    .ams-call-num::before { content: 'Call or Text '; font-weight: 500; }
-    body { padding-bottom: calc(46px + env(safe-area-inset-bottom, 0px)) !important; }
-  }
-  @media print { .ams-call { display: none; } }
-</style>
 </body>
 </html>

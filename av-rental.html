@@ -20,187 +20,10 @@
 <meta name="twitter:title" content="AV Equipment Rental — Augusta Media Solutions"/>
 <meta name="twitter:description" content="Rent projectors, TVs, speakers, and microphones for your event in Augusta, GA."/>
 <meta name="twitter:image" content="https://augustamediasolutions.com/favicon-512.png"/>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { min-height: 100%; }
-  body { font-family: 'DM Sans', sans-serif; background: #f5f4f0; overflow-x: hidden; display: block; padding: 0; }
-  :root { --blue: #3791CB; --black: #1a1a1a; --white: #fff; --gray: #f5f4f0; }
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
 
-  nav {
-    background: #fff;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 40px; height: 64px;
-    border-bottom: 2px solid var(--blue);
-    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
-    position: sticky; top: 0; z-index: 100;
-  }
-  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.1em; color: var(--black); text-decoration: none; }
-  .nav-logo span { color: var(--blue); }
-  .nav-back { display: flex; align-items: center; gap: 8px; color: var(--blue); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-  .nav-back::before { content: '←'; font-size: 16px; }
-
-  .page-header { background: var(--blue); padding: 52px 40px 44px; text-align: center; }
-  .page-header h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 6vw, 64px); color: #fff; letter-spacing: 0.02em; margin-bottom: 10px; }
-  .page-header p { font-size: 16px; color: rgba(255,255,255,0.85); font-weight: 300; }
-
-  .form-wrap { max-width: 580px; margin: 0 auto; padding: 40px 20px 80px; }
-
-  footer { background: #1e2a35; padding: 32px 40px; border-top: 2px solid var(--blue); text-align: center; }
-  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.2); }
-  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 0.1em; color: #fff; text-decoration: none; display: inline-block; margin-bottom: 8px; }
-  .footer-logo span { color: var(--blue); }
-
-  @media (max-width: 640px) {
-    nav { padding: 0 20px; }
-    .page-header { padding: 36px 20px 30px; }
-    .form-wrap { padding: 28px 16px 60px; }
-  }
-
-  
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  
-
-  .card {
-    background: #fff;
-    border: 2px solid #3791CB;
-    box-shadow: 6px 6px 0 #3791CB;
-    width: 100%;
-    max-width: 560px;
-  }
-
-  .header {
-    background: #3791CB;
-    color: #fff;
-    padding: 28px 32px 24px;
-  }
-  .brand { font-family: monospace; font-size: 11px; letter-spacing: 0.2em; color: rgba(255,255,255,0.6); margin-bottom: 8px; }
-  .header h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
-  .header p { font-family: sans-serif; font-size: 13px; color: rgba(255,255,255,0.75); letter-spacing: 0.05em; text-transform: uppercase; margin-top: 6px; }
-
-  .progress {
-    display: flex;
-    padding: 16px 24px;
-    background: #fafafa;
-    border-bottom: 1px solid #eee;
-    overflow-x: auto;
-  }
-  .prog-item { display: flex; flex-direction: column; align-items: center; flex: 1; gap: 4px; min-width: 60px; }
-  .prog-dot {
-    width: 28px; height: 28px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 700; font-family: sans-serif;
-    border: 2px solid #ccc; color: #999; background: transparent;
-    transition: all 0.2s;
-  }
-  .prog-dot.active { background: #3791CB; border-color: #3791CB; color: #fff; }
-  .prog-dot.done { background: #3791CB; border-color: #3791CB; color: #fff; }
-  .prog-label { font-size: 10px; font-family: sans-serif; letter-spacing: 0.04em; text-transform: uppercase; text-align: center; color: #999; }
-  .prog-label.active { color: #3791CB; font-weight: 600; }
-
-  .
-
-  .step { display: none; animation: fadeIn 0.25s ease; }
-  .step.visible { display: block; }
-
-  @keyframes fadeIn { from { opacity:0; transform: translateX(8px); } to { opacity:1; transform: translateX(0); } }
-
-  h2.step-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #1a1a1a; margin-bottom: 6px; }
-  .step-hint { font-size: 13px; color: #888; font-family: sans-serif; margin-bottom: 20px; }
-
-  label.field-label {
-    display: block; font-size: 12px; font-family: sans-serif; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase; color: #555; margin-bottom: 8px;
-  }
-  label.field-label.mt { margin-top: 20px; }
-
-  input[type=text], input[type=email], input[type=tel], input[type=date], textarea, select {
-    width: 100%; padding: 10px 14px; border: 2px solid #e0e0e0;
-    font-size: 15px; font-family: sans-serif; margin-bottom: 20px;
-    outline: none; transition: border-color 0.15s; border-radius: 0;
-    background: #fff; color: #1a1a1a;
-  }
-  input:focus, textarea:focus, select:focus { border-color: #3791CB; }
-  textarea { resize: vertical; min-height: 80px; margin-bottom: 8px; }
-
-  .equip-row {
-    display: flex; align-items: center; justify-content: space-between;
-    border: 2px solid #e0e0e0; padding: 14px 16px; margin-bottom: 10px;
-    transition: border-color 0.15s, background 0.15s;
-  }
-  .equip-row.active { border-color: #3791CB; background: #f0f7fd; }
-  .equip-info { display: flex; flex-direction: column; gap: 2px; }
-  .equip-name { font-family: sans-serif; font-size: 14px; font-weight: 600; color: #1a1a1a; }
-  .equip-sub { font-family: sans-serif; font-size: 11px; color: #888; }
-  .equip-counter { display: flex; align-items: center; border: 2px solid #3791CB; }
-  .equip-btn { width: 34px; height: 34px; background: #3791CB; color: #fff; border: none; font-size: 18px; cursor: pointer; line-height: 1; font-family: sans-serif; }
-  .equip-val { width: 36px; text-align: center; font-size: 16px; font-weight: 700; font-family: sans-serif; color: #1a1a1a; }
-
-  .duration-toggle { display: flex; border: 2px solid #3791CB; margin-bottom: 20px; }
-  .duration-tab {
-    flex: 1; padding: 10px; background: transparent; border: none; cursor: pointer;
-    font-family: sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
-    color: #3791CB; transition: all 0.15s; text-transform: uppercase;
-  }
-  .duration-tab.active { background: #3791CB; color: #fff; }
-
-  .chip-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-  .chip {
-    padding: 8px 14px; border: 2px solid #e0e0e0; background: transparent;
-    font-size: 13px; font-family: sans-serif; cursor: pointer; border-radius: 0;
-    transition: all 0.15s; color: #333;
-  }
-  .chip:hover { border-color: #3791CB; }
-  .chip.active { background: #3791CB; border-color: #3791CB; color: #fff; }
-
-  .nav { display: flex; align-items: center; padding: 20px 32px 24px; border-top: 1px solid #eee; gap: 12px; }
-  .back-btn {
-    padding: 10px 20px; background: transparent; border: 2px solid #ccc;
-    font-size: 13px; font-family: sans-serif; cursor: pointer; color: #555;
-  }
-  .next-btn {
-    padding: 12px 28px; background: #3791CB; border: 2px solid #3791CB;
-    color: #fff; font-size: 14px; font-family: sans-serif; font-weight: 600;
-    cursor: pointer; letter-spacing: 0.04em; margin-left: auto; transition: opacity 0.15s;
-  }
-  .next-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-
-  .success { display: none; padding: 48px 32px; text-align: center; }
-  .success.visible { display: block; }
-  .success-icon {
-    width: 64px; height: 64px; background: #3791CB; color: #fff; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px;
-  }
-  .success h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
-  .success p { font-size: 15px; color: #555; font-family: sans-serif; line-height: 1.6; margin-bottom: 28px; }
-  .restart-btn {
-    padding: 10px 24px; background: transparent; border: 2px solid #3791CB;
-    font-size: 13px; font-family: sans-serif; cursor: pointer; color: #3791CB;
-  }
-
-  .summary-bar {
-    background: #f0f7fd; border-top: 2px solid #3791CB;
-    padding: 12px 32px; font-family: sans-serif;
-    display: none; flex-wrap: wrap; gap: 6px; align-items: center;
-  }
-  .summary-bar.visible { display: flex; }
-  .summary-tag { background: #3791CB; color: #fff; padding: 3px 10px; font-size: 11px; font-weight: 600; }
-
-  @media (max-width: 480px) {
-    .
-    .nav { padding: 16px 20px 20px; }
-    .header { padding: 20px 20px 18px; }
-  }
-
-
-  .form-wrap .card {
-    box-shadow: 6px 6px 0 #3791CB;
-    border: 2px solid #3791CB;
-    max-width: 100%;
-    width: 100%;
-  }
-</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-10895429405"></script>
 <script>
@@ -209,20 +32,288 @@
   gtag('js', new Date());
   gtag('config', 'AW-10895429405');
 </script>
+<link rel="stylesheet" href="css/site.css?v=67650a17"/>
+<style>
+.lf *, .lf *::before, .lf *::after{ box-sizing: border-box; margin: 0; padding: 0; }
+.lf{ --blue: var(--navy); --black: #1a1a1a; --white: #fff; --gray: #f5f4f0; }
+.lf .form-wrap{ max-width: 580px; margin: 0 auto; padding: 40px 20px 80px; }
+@media (max-width: 640px){.lf .form-wrap{ padding: 28px 16px 60px; }}
+.lf *, .lf *::before, .lf *::after{ box-sizing: border-box; margin: 0; padding: 0; }
+.lf .card{
+    background: #fff;
+    border: 2px solid var(--navy);
+    box-shadow: 6px 6px 0 var(--navy);
+    width: 100%;
+    max-width: 560px;
+  }
+.lf .header{
+    background: var(--navy);
+    color: #fff;
+    padding: 28px 32px 24px;
+  }
+.lf .brand{ font-family: monospace; font-size: 11px; letter-spacing: 0.2em; color: rgba(255,255,255,0.6); margin-bottom: 8px; }
+.lf .header h1{ font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+.lf .header p{ font-family: sans-serif; font-size: 13px; color: rgba(255,255,255,0.75); letter-spacing: 0.05em; text-transform: uppercase; margin-top: 6px; }
+.lf .progress{
+    display: flex;
+    padding: 16px 24px;
+    background: #fafafa;
+    border-bottom: 1px solid #eee;
+    overflow-x: auto;
+  }
+.lf .prog-item{ display: flex; flex-direction: column; align-items: center; flex: 1; gap: 4px; min-width: 60px; }
+.lf .prog-dot{
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; font-family: sans-serif;
+    border: 2px solid #ccc; color: #999; background: transparent;
+    transition: all 0.2s;
+  }
+.lf .prog-dot.active{ background: var(--navy); border-color: var(--navy); color: #fff; }
+.lf .prog-dot.done{ background: var(--navy); border-color: var(--navy); color: #fff; }
+.lf .prog-label{ font-size: 10px; font-family: sans-serif; letter-spacing: 0.04em; text-transform: uppercase; text-align: center; color: #999; }
+.lf .prog-label.active{ color: var(--navy); font-weight: 600; }
+.lf .
+
+  .step{ display: none; animation: fadeIn 0.25s ease; }
+.lf .step.visible{ display: block; }
+@keyframes fadeIn{ from { opacity:0; transform: translateX(8px); } to { opacity:1; transform: translateX(0); } }
+.lf h2.step-title{ font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #1a1a1a; margin-bottom: 6px; }
+.lf .step-hint{ font-size: 13px; color: #888; font-family: sans-serif; margin-bottom: 20px; }
+.lf label.field-label{
+    display: block; font-size: 12px; font-family: sans-serif; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; color: #555; margin-bottom: 8px;
+  }
+.lf label.field-label.mt{ margin-top: 20px; }
+.lf input[type=text], .lf input[type=email], .lf input[type=tel], .lf input[type=date], .lf textarea, .lf select{
+    width: 100%; padding: 10px 14px; border: 2px solid #e0e0e0;
+    font-size: 15px; font-family: sans-serif; margin-bottom: 20px;
+    outline: none; transition: border-color 0.15s; border-radius: 0;
+    background: #fff; color: #1a1a1a;
+  }
+.lf input:focus, .lf textarea:focus, .lf select:focus{ border-color: var(--navy); }
+.lf textarea{ resize: vertical; min-height: 80px; margin-bottom: 8px; }
+.lf .equip-row{
+    display: flex; align-items: center; justify-content: space-between;
+    border: 2px solid #e0e0e0; padding: 14px 16px; margin-bottom: 10px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+.lf .equip-row.active{ border-color: var(--navy); background: #f0f7fd; }
+.lf .equip-info{ display: flex; flex-direction: column; gap: 2px; }
+.lf .equip-name{ font-family: sans-serif; font-size: 14px; font-weight: 600; color: #1a1a1a; }
+.lf .equip-sub{ font-family: sans-serif; font-size: 11px; color: #888; }
+.lf .equip-counter{ display: flex; align-items: center; border: 2px solid var(--navy); }
+.lf .equip-btn{ width: 34px; height: 34px; background: var(--navy); color: #fff; border: none; font-size: 18px; cursor: pointer; line-height: 1; font-family: sans-serif; }
+.lf .equip-val{ width: 36px; text-align: center; font-size: 16px; font-weight: 700; font-family: sans-serif; color: #1a1a1a; }
+.lf .duration-toggle{ display: flex; border: 2px solid var(--navy); margin-bottom: 20px; }
+.lf .duration-tab{
+    flex: 1; padding: 10px; background: transparent; border: none; cursor: pointer;
+    font-family: sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--navy); transition: all 0.15s; text-transform: uppercase;
+  }
+.lf .duration-tab.active{ background: var(--navy); color: #fff; }
+.lf .chip-grid{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.lf .chip{
+    padding: 8px 14px; border: 2px solid #e0e0e0; background: transparent;
+    font-size: 13px; font-family: sans-serif; cursor: pointer; border-radius: 0;
+    transition: all 0.15s; color: #333;
+  }
+.lf .chip:hover{ border-color: var(--navy); }
+.lf .chip.active{ background: var(--navy); border-color: var(--navy); color: #fff; }
+.lf .nav{ display: flex; align-items: center; padding: 20px 32px 24px; border-top: 1px solid #eee; gap: 12px; }
+.lf .back-btn{
+    padding: 10px 20px; background: transparent; border: 2px solid #ccc;
+    font-size: 13px; font-family: sans-serif; cursor: pointer; color: #555;
+  }
+.lf .next-btn{
+    padding: 12px 28px; background: var(--navy); border: 2px solid var(--navy);
+    color: #fff; font-size: 14px; font-family: sans-serif; font-weight: 600;
+    cursor: pointer; letter-spacing: 0.04em; margin-left: auto; transition: opacity 0.15s;
+  }
+.lf .next-btn:disabled{ opacity: 0.4; cursor: not-allowed; }
+.lf .success{ display: none; padding: 48px 32px; text-align: center; }
+.lf .success.visible{ display: block; }
+.lf .success-icon{
+    width: 64px; height: 64px; background: var(--navy); color: #fff; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px;
+  }
+.lf .success h2{ font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+.lf .success p{ font-size: 15px; color: #555; font-family: sans-serif; line-height: 1.6; margin-bottom: 28px; }
+.lf .restart-btn{
+    padding: 10px 24px; background: transparent; border: 2px solid var(--navy);
+    font-size: 13px; font-family: sans-serif; cursor: pointer; color: var(--navy);
+  }
+.lf .summary-bar{
+    background: #f0f7fd; border-top: 2px solid var(--navy);
+    padding: 12px 32px; font-family: sans-serif;
+    display: none; flex-wrap: wrap; gap: 6px; align-items: center;
+  }
+.lf .summary-bar.visible{ display: flex; }
+.lf .summary-tag{ background: var(--navy); color: #fff; padding: 3px 10px; font-size: 11px; font-weight: 600; }
+@media (max-width: 480px){.lf .
+    .nav{ padding: 16px 20px 20px; }
+.lf .header{ padding: 20px 20px 18px; }}
+.lf .form-wrap .card{
+    box-shadow: 6px 6px 0 var(--navy);
+    border: 2px solid var(--navy);
+    max-width: 100%;
+    width: 100%;
+  }
+/* ---------- new look for the live forms (their layout and show/hide rules above are unchanged) ---------- */
+.lf{font-family:Inter,system-ui,sans-serif;color:var(--body);--blue:#0E2A47}
+.lf h1,.lf h2,.lf h3,.lf h4{color:inherit}
+.lf .form-wrap{max-width:720px;padding:0;margin:0 auto}
+.lf .card,.lf .form-wrap .card,.lf .form-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(14,42,71,.08);overflow:hidden;max-width:none;width:100%}
+.lf .header{background:var(--navy);color:#fff;padding:24px 28px}
+.lf .header h1{font:800 24px Montserrat,sans-serif;color:#fff}
+.lf .header p{color:#A9B8CA;font-family:Inter,sans-serif}
+.lf .body{padding:8px 28px 28px}
+.lf h2.step-title{font:800 20px Montserrat,sans-serif;color:var(--ink);letter-spacing:-.01em;margin:26px 0 14px;padding-top:22px;border-top:1px solid var(--line)}
+.lf .lf-first h2.step-title,.lf #step-0 h2.step-title{border-top:0;padding-top:0}
+.lf .step-hint{font-family:Inter,sans-serif;color:var(--muted);font-size:14px}
+.lf label.field-label,.lf .field-label,.lf .fl,.lf .form-group label,.lf .form-row label{display:block;font:700 13px Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.lf input[type=text],.lf input[type=email],.lf input[type=tel],.lf input[type=date],.lf input[type=time],.lf input[type=number],.lf select,.lf textarea,.lf .field-select{border:1.5px solid var(--line);border-radius:8px;font:500 15px Inter,sans-serif;color:var(--ink);background:#fff}
+.lf input:focus,.lf select:focus,.lf textarea:focus{outline:none;border-color:var(--navy)}
+.lf .chip,.lf .timeslot-btn,.lf .fit-chip{border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:600 14px Inter,sans-serif}
+.lf .chip:hover,.lf .timeslot-btn:hover{border-color:#B9C3CF}
+.lf .chip.active,.lf .timeslot-btn.active{border-color:var(--navy);background:#EEF3F8;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.lf .contact-toggle,.lf .duration-toggle{border:0;background:var(--mist);padding:5px;border-radius:10px;gap:6px}
+.lf .contact-tab,.lf .duration-tab{border:0;border-radius:7px;background:transparent;color:var(--muted);font:700 14px Montserrat,sans-serif;text-transform:none;letter-spacing:0}
+.lf .contact-tab.active,.lf .duration-tab.active{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(14,42,71,.12)}
+.lf .size-row,.lf .equip-row{border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.lf .size-row.active,.lf .equip-row.active{border-color:var(--navy);background:#F7FAFD}
+.lf .size-name,.lf .equip-name{font:700 15px Montserrat,sans-serif;color:var(--ink)}
+.lf .size-price,.lf .equip-sub{font-family:Inter,sans-serif;color:var(--muted)}
+.lf .size-counter,.lf .equip-counter{border:0;gap:8px}
+.lf .size-btn,.lf .equip-btn{width:34px;height:34px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font:700 18px Montserrat,sans-serif}
+.lf .size-btn:hover,.lf .equip-btn:hover{border-color:var(--navy);background:#fff;color:var(--navy)}
+.lf .size-val,.lf .equip-val{font:800 16px Montserrat,sans-serif;color:var(--ink);border:0;background:transparent}
+.lf .toggle-row{border:1.5px solid var(--amber) !important;border-radius:10px;background:#fff}
+.lf .toggle-row.active{background:#FFF9EA}
+.lf .toggle-check{color:var(--amber-ink)}
+.lf .upload-zone{border:1.5px dashed #B9C3CF;border-radius:10px;background:#fff}
+.lf .upload-zone.has-files{border-color:var(--navy)}
+.lf .preview-item img{border:1.5px solid var(--line);border-radius:6px}
+.lf .preview-remove{background:var(--navy);border-radius:50%}
+.lf .callback-info{border-left:3px solid var(--amber);background:#FFF9EA;border-radius:6px}
+.lf .nav{background:#FBFCFD;border-top:1px solid var(--line);padding:18px 28px}
+.lf .next-btn,.lf .submit-btn{background:var(--amber);color:var(--navy);border:0;border-radius:8px;font:700 15px Montserrat,sans-serif;letter-spacing:0;text-transform:none;padding:14px 26px;box-shadow:none}
+.lf .next-btn:hover:not(:disabled),.lf .submit-btn:hover:not(:disabled){background:#FFBA1A;color:var(--navy);transform:none;box-shadow:none}
+.lf .next-btn:disabled,.lf .submit-btn:disabled{opacity:.45}
+.lf .back-btn,.lf .restart-btn,.lf .btn-back{background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:8px;font:700 15px Montserrat,sans-serif;letter-spacing:0;text-transform:none;box-shadow:none}
+.lf .quote-bar,.lf .summary-bar{background:var(--navy);color:#C9D5E3;border-top:0}
+.lf .quote-label{color:var(--amber);font:700 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.lf .quote-amount{font:800 30px Montserrat,sans-serif;color:#fff}
+.lf .quote-note,.lf .quote-breakdown{color:#C9D5E3}
+.lf .success-icon{background:var(--amber);color:var(--navy);border-radius:50%}
+.lf .success h2,.lf .success-title{font:800 24px Montserrat,sans-serif;color:var(--ink)}
+.lf .progress{background:#fff;border-bottom:1px solid var(--line)}
+.lf .prog-dot{background:var(--line);color:var(--muted);border:0;font-family:Montserrat,sans-serif}
+.lf .prog-dot.active{background:var(--navy);color:var(--amber)}
+.lf .prog-dot.done{background:var(--amber);color:var(--navy)}
+.lf .prog-label{font-family:Inter,sans-serif;color:var(--muted)}
+.lf .prog-label.active{color:var(--navy)}
+
+/* FAQ block on the quote page */
+.lf .amsfaq{background:#fff;padding:88px 32px}
+.lf .amsfaq-eyebrow{font:700 12px Montserrat,sans-serif;letter-spacing:.14em;color:var(--amber-ink);border:0;padding:0;background:none}
+.lf .amsfaq-title{font:800 38px Montserrat,sans-serif;color:var(--ink);letter-spacing:-.01em;line-height:1.12}
+.lf .amsfaq-sub{color:var(--muted)}
+.lf .amsfaq-item{border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:none}
+.lf .amsfaq-item[open]{border-color:var(--navy)}
+.lf .amsfaq-num{font:800 15px Montserrat,sans-serif;color:var(--amber-ink)}
+.lf .amsfaq-q{font:700 16px Montserrat,sans-serif;color:var(--ink);letter-spacing:0}
+.lf .amsfaq-icon{border-color:var(--line);border-radius:6px}
+.lf .amsfaq-cta{background:var(--navy);border:0;border-radius:14px;box-shadow:none}
+.lf .amsfaq-cta h3{font:800 22px Montserrat,sans-serif;color:#fff}
+.lf .amsfaq-btn{border-radius:8px;font:700 14px Montserrat,sans-serif;text-transform:none;letter-spacing:0;box-shadow:none}
+
+/* Movie night booking card */
+.lf .form-card{padding:28px}
+.lf .form-section-label{font:700 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-ink)}
+.lf .form-divider{border:0;border-top:1px solid var(--line)}
+.lf .optional{color:var(--muted);font-weight:500}
+.lf .form-note{color:var(--muted)}
+.lf.lf-movie .submit-btn{width:100%}
+@media (max-width: 640px){
+  .lf .body{padding:6px 18px 22px}
+  .lf .header{padding:20px 18px}
+  .lf .nav{padding:14px 18px}
+  .lf .form-card{padding:20px 18px}
+  .lf .amsfaq{padding:56px 16px}
+  .lf .amsfaq-title{font-size:28px}
+}
+
+/* AV rental: restore the intended one-step-at-a-time wizard (a stray "." in the old stylesheet broke this rule) */
+.lf.lf-rental .step{display:none}
+.lf.lf-rental .step.visible{display:block}
+.lf.lf-rental h2.step-title{border-top:0;padding-top:0;margin-top:6px}
+
+/* TV visualizer: light theme */
+.lf-viz .viz-controls{background:#fff;border:1px solid var(--line);border-radius:14px;top:96px;color:var(--body)}
+.lf-viz .controls-title{font:800 20px Montserrat,sans-serif;color:var(--ink);letter-spacing:-.01em;border-color:var(--line)}
+.lf-viz .control-label{font:700 12px Montserrat,sans-serif;letter-spacing:.08em;color:var(--ink)}
+.lf-viz .size-btn,.lf-viz .viz-btn{border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:600 13px Inter,sans-serif;text-transform:none;letter-spacing:0}
+.lf-viz .size-btn:hover,.lf-viz .viz-btn:hover{border-color:#B9C3CF;color:var(--ink);background:#fff}
+.lf-viz .size-btn.active,.lf-viz .viz-btn.active{border-color:var(--navy);background:#EEF3F8;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);font-weight:700}
+.lf-viz .height-display{font-family:Montserrat,sans-serif;color:var(--ink)}
+.lf-viz .height-sub,.lf-viz .slider-labels{color:var(--muted)}
+.lf-viz .viz-slider{background:var(--line);height:4px;border-radius:2px}
+.lf-viz .viz-slider::-webkit-slider-thumb{background:var(--navy);border:3px solid #fff;box-shadow:0 0 0 1px var(--navy)}
+.lf-viz .viz-slider::-moz-range-thumb{background:var(--navy);border:3px solid #fff}
+.lf-viz .cta-box{background:var(--navy);border-radius:10px}
+.lf-viz .cta-btn{background:var(--amber);color:var(--navy);border-radius:8px;font:700 14px Montserrat,sans-serif;letter-spacing:0;text-transform:none;text-decoration:none}
+.lf-viz .cta-btn:hover{background:#FFBA1A}
+.lf-viz .viz-scene-wrap{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.lf-viz .ar-bar,.lf-viz .tips-box{background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--body)}
+.lf-viz .ar-btn{background:var(--navy);color:#fff;border-radius:8px;font:700 14px Montserrat,sans-serif;letter-spacing:0;text-transform:none}
+.lf-viz .ar-btn:hover{background:var(--navy-3)}
+.lf-viz .ar-note,.lf-viz .tip{color:var(--body)}
+.lf-viz .tips-title{color:var(--amber-ink);font:700 12px Montserrat,sans-serif;letter-spacing:.12em}
+.lf-viz .tip-dot{background:var(--amber)}
+
+</style>
 </head>
 <body>
-
-<nav>
-  <a href="index.html" class="nav-logo"><img src="images/ams-mark-black-nav.png" alt="" height="20" style="vertical-align:-4px;margin-right:7px;"/>Augusta <span>Media</span> Solutions</a>
-  <a href="index.html" class="nav-back">Back to Home</a>
-</nav>
-
-<div class="page-header">
-  <h1>AV Equipment Rental</h1>
-  <p>Projectors, TVs, PA speakers &amp; microphones — delivered &amp; set up for your event</p>
-  <p style="margin-top:10px;font-size:14px;">Need someone to run it during your meeting? <a href="event-av.html" style="color:#fff;font-weight:600;">Meeting &amp; Event AV →</a></p>
+<div class="topbar"><div class="wrap">
+  <div class="hide-sm">Serving Augusta, Evans, Martinez &amp; Grovetown</div>
+  <div><span class="hide-sm">Call or text · </span><a href="tel:+17063609486"><b>(706) 360-9486</b></a></div>
+</div></div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Augusta Media Solutions home"><img src="images/ams-logo-header.png" alt="Augusta Media Solutions" width="301" height="56"></a>
+  <nav class="links" aria-label="Main">
+    <a href="index.html#services">Services</a>
+    <a href="tv-mounting.html#pricing">Pricing</a>
+    <a href="outdoor-movie.html">Movie Nights</a>
+    <a href="event-av.html">Event AV</a>
+    <a class="btn btn-navy btn-sm" href="tv-mounting.html#quote">Get a Quote</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><span></span></button>
 </div>
+<div class="mmenu" id="mmenu" hidden>
+  <a href="tv-mounting.html#quote">TV Mounting Quote</a>
+  <a href="tv-mounting.html#pricing">Pricing</a>
+  <a href="av-rental.html">AV Equipment Rental</a>
+  <a href="outdoor-movie.html">Outdoor Movie Nights</a>
+  <a href="event-av.html">Meeting &amp; Event AV</a>
+  <a href="tv-visualizer.html">TV Placement Visualizer</a>
+  <a href="warranty.html">Warranty</a>
+  <a class="btn btn-amber" href="tel:+17063609486">Call or Text (706) 360-9486</a>
+</div></header>
 
+<main>
+<div class="phero solo"><div class="wrap">
+    <div>
+      <a class="crumb" href="index.html">← Back to Home</a>
+      <div class="eyebrow">AV Equipment Rental</div>
+      <h1>Sound and screens for your event, <em>delivered and set up.</em></h1>
+      <p class="lead">Projectors, TVs, PA speakers and microphones for meetings, weddings, parties, and church events.</p>
+      <p style="font-size:15px">Need someone to run it during your meeting? <a href="event-av.html" style="color:var(--amber);font-weight:600;text-decoration:none">Meeting &amp; Event AV →</a></p>
+    </div>
+  </div></div>
+
+  <div class="fzone">
+<div class="lf lf-rental">
 <div class="form-wrap">
   <div class="card">
 
@@ -656,36 +747,30 @@
   updateNav();
 </script>
 </div>
+</div>
+  </div>
+</main>
+<footer><div class="wrap">
+  <div class="ftop">
+    <div><div class="flogo"><img src="images/ams-logo-footer.png" alt="Augusta Media Solutions, Residential &amp; Commercial AV Solutions" width="900" height="168"></div><p>Augusta Media Solutions LLC<br><a href="tel:+17063609486">(706) 360-9486</a><br><a href="mailto:shawn@augustamediasolutions.com">shawn@augustamediasolutions.com</a></p></div>
+    <div><h4>Services</h4><ul><li><a href="tv-mounting.html">TV Mounting</a></li><li><a href="tv-mounting.html">Cable Management</a></li><li><a href="outdoor-movie.html">Outdoor Movie Nights</a></li><li><a href="av-rental.html">AV Rental</a></li><li><a href="event-av.html">Meeting &amp; Event AV</a></li><li><a href="tv-visualizer.html">TV Placement Visualizer</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="tv-mounting.html#pricing">Pricing</a></li><li><a href="warranty.html">Warranty</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="https://g.page/r/CWi66aTy6S-EEBE/review" target="_blank" rel="noopener">Leave a Google Review</a></li><li><a href="https://www.facebook.com/augustamediasolutions/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+  </div>
+  <div class="fbot"><div>© 2026 Augusta Media Solutions LLC</div><div>Insured · Augusta, GA &amp; surrounding areas</div></div>
+</div></footer>
+<div class="callbar"><a class="btn btn-navy" href="tel:+17063609486">Call or Text</a><a class="btn btn-amber" href="tv-mounting.html#quote">Get a Quote</a></div>
+<script>
+(function(){
+  var b = document.getElementById('burger'), m = document.getElementById('mmenu');
+  if (!b || !m) return;
+  b.addEventListener('click', function(){
+    var open = m.hidden; m.hidden = !open;
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  m.addEventListener('click', function(e){ if (e.target.closest('a')) { m.hidden = true; b.setAttribute('aria-expanded','false'); } });
+})();
+</script>
 
-<footer>
-  <a href="index.html" class="footer-logo">Augusta <span>Media</span> Solutions</a>
-  <div class="footer-copy">© 2026 Augusta Media Solutions. All rights reserved. &nbsp;·&nbsp; <a href="privacy-policy.html" style="color:inherit;">Privacy Policy</a></div>
-</footer>
-
-
-<!-- Call / text button -->
-<a class="ams-call" href="tel:+17063609486" aria-label="Call or text Augusta Media Solutions at (706) 360-9486">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
-  <span class="ams-call-num">(706) 360-9486</span>
-</a>
-<style>
-  .ams-call {
-    position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 999;
-    display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px;
-    background: #3791CB; color: #fff; text-decoration: none; border: 2px solid #fff;
-    font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.02em;
-    box-shadow: 4px 4px 0 #1a1a1a; transition: transform .15s, box-shadow .15s;
-  }
-  .ams-call:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 #1a1a1a; }
-  .ams-call:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 2px; }
-  @media (max-width: 640px) {
-    .ams-call { left: 0; right: 0; bottom: 0; justify-content: center; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-      border: none; border-top: 2px solid #fff; box-shadow: 0 -4px 16px rgba(0,0,0,0.18); font-size: 16px; }
-    .ams-call:hover { transform: none; box-shadow: 0 -4px 16px rgba(0,0,0,0.18); }
-    .ams-call-num::before { content: 'Call or Text '; font-weight: 500; }
-    body { padding-bottom: calc(46px + env(safe-area-inset-bottom, 0px)) !important; }
-  }
-  @media print { .ams-call { display: none; } }
-</style>
 </body>
 </html>

@@ -20,13 +20,24 @@
 <meta name="twitter:title" content="Book Your Outdoor Movie Night | Augusta Media Solutions"/>
 <meta name="twitter:description" content="Book your outdoor movie night with Augusta Media Solutions. Fill out the form and we'll get back to you quickly."/>
 <meta name="twitter:image" content="https://augustamediasolutions.com/images/hero-bg.jpg"/>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
 
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --blue: #3791CB;
+  
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-10895429405"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-10895429405');
+</script>
+<link rel="stylesheet" href="css/site.css?v=67650a17"/>
+<style>
+.lf *, .lf *::before, .lf *::after{ box-sizing: border-box; margin: 0; padding: 0; }
+.lf{
+      --blue: var(--navy);
       --blue-dark: #1f6fa8;
       --night: #0a0d12;
       --night-mid: #12161e;
@@ -34,114 +45,30 @@
       --white: #ffffff;
       --gray: #8a9ab0;
       --light: #e8edf3;
-      --font-display: 'Bebas Neue', sans-serif;
-      --font-body: 'DM Sans', sans-serif;
+      --font-display: Montserrat, sans-serif;
+      --font-body: Inter, sans-serif;
     }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--night);
-      color: var(--white);
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-
-    /* ── NAV ── */
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem 2rem;
-      background: rgba(10, 13, 18, 0.95);
-      border-bottom: 1px solid rgba(55, 145, 203, 0.15);
-    }
-
-    .nav-logo {
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-      letter-spacing: 0.05em;
-      color: var(--white);
-      text-decoration: none;
-    }
-
-    .nav-logo span { color: var(--blue); }
-
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      color: var(--gray);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--white); }
-
-    /* ── PAGE LAYOUT ── */
-    .page-wrap {
+.lf .page-wrap{
       max-width: 640px;
       margin: 0 auto;
       padding: 4rem 1.5rem 6rem;
     }
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      color: var(--gray);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      margin-bottom: 2.5rem;
-      transition: color 0.2s;
-    }
-    .back-link:hover { color: var(--blue); }
-
-    .page-eyebrow {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--blue);
-      margin-bottom: 0.6rem;
-    }
-
-    .page-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.2rem, 6vw, 3.5rem);
-      line-height: 1.0;
-      letter-spacing: 0.02em;
-      margin-bottom: 0.75rem;
-    }
-
-    .page-sub {
-      color: var(--gray);
-      font-size: 1rem;
-      margin-bottom: 2.5rem;
-      line-height: 1.7;
-    }
-
-    /* ── FORM ── */
-    .form-card {
+.lf .form-card{
       background: var(--night-mid);
       border: 1px solid rgba(55, 145, 203, 0.15);
       border-radius: 10px;
       padding: 2.5rem;
     }
-
-    .form-group {
+.lf .form-group{
       margin-bottom: 1.5rem;
     }
-
-    .form-row {
+.lf .form-row{
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1rem;
       margin-bottom: 1.5rem;
     }
-
-    label {
+.lf label{
       display: block;
       font-size: 0.85rem;
       font-weight: 600;
@@ -149,15 +76,13 @@
       margin-bottom: 0.5rem;
       letter-spacing: 0.02em;
     }
-
-    label .optional {
+.lf label .optional{
       font-weight: 400;
       color: var(--gray);
       font-size: 0.8rem;
       margin-left: 0.3rem;
     }
-
-    input, textarea, select {
+.lf input, .lf textarea, .lf select{
       width: 100%;
       background: var(--night-soft);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -170,51 +95,43 @@
       appearance: none;
       -webkit-appearance: none;
     }
-
-    input:focus, textarea:focus, select:focus {
+.lf input:focus, .lf textarea:focus, .lf select:focus{
       outline: none;
-      border-color: var(--blue);
+      border-color: var(--navy);
     }
-
-    input::placeholder, textarea::placeholder {
+.lf input::placeholder, .lf textarea::placeholder{
       color: var(--gray);
     }
-
-    select {
+.lf select{
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a9ab0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 1rem center;
       padding-right: 2.5rem;
       cursor: pointer;
     }
-
-    select option {
+.lf select option{
       background: var(--night-mid);
       color: var(--white);
     }
-
-    textarea {
+.lf textarea{
       resize: vertical;
       min-height: 100px;
     }
-
-    .form-divider {
+.lf .form-divider{
       border: none;
       border-top: 1px solid rgba(255,255,255,0.07);
       margin: 2rem 0;
     }
-
-    .form-section-label {
+.lf .form-section-label{
       font-family: var(--font-display);
       font-size: 1.1rem;
       letter-spacing: 0.04em;
       color: var(--white);
       margin-bottom: 1.25rem;
     }
-
-    .submit-btn {
+.lf .submit-btn{
       width: 100%;
-      background: var(--blue);
+      background: var(--navy);
       color: var(--white);
       font-family: var(--font-body);
       font-size: 1rem;
@@ -226,103 +143,200 @@
       transition: background 0.2s, transform 0.15s;
       margin-top: 0.5rem;
     }
-
-    .submit-btn:hover { background: var(--blue-dark); transform: translateY(-1px); }
-    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-
-    .form-note {
+.lf .submit-btn:hover{ background: var(--blue-dark); transform: translateY(-1px); }
+.lf .submit-btn:disabled{ opacity: 0.6; cursor: not-allowed; transform: none; }
+.lf .form-note{
       font-size: 0.8rem;
       color: var(--gray);
       text-align: center;
       margin-top: 1rem;
       line-height: 1.6;
     }
-
-    /* ── SUCCESS STATE ── */
-    .success-state {
+.lf .success-state{
       display: none;
       text-align: center;
       padding: 3rem 2rem;
     }
-
-    .success-icon {
+.lf .success-icon{
       font-size: 3rem;
       margin-bottom: 1rem;
     }
-
-    .success-title {
+.lf .success-title{
       font-family: var(--font-display);
       font-size: 2rem;
       letter-spacing: 0.03em;
       margin-bottom: 0.75rem;
     }
-
-    .success-body {
+.lf .success-body{
       color: var(--gray);
       font-size: 0.95rem;
       line-height: 1.7;
       max-width: 380px;
       margin: 0 auto 2rem;
     }
-
-    .btn-back {
+.lf .btn-back{
       display: inline-block;
-      color: var(--blue);
+      color: var(--navy);
       text-decoration: none;
       font-weight: 600;
       font-size: 0.9rem;
     }
+@media (max-width: 600px){.lf .form-row{ grid-template-columns: 1fr; }
+.lf .form-card{ padding: 1.75rem 1.25rem; }}
+/* ---------- new look for the live forms (their layout and show/hide rules above are unchanged) ---------- */
+.lf{font-family:Inter,system-ui,sans-serif;color:var(--body);--blue:#0E2A47}
+.lf h1,.lf h2,.lf h3,.lf h4{color:inherit}
+.lf .form-wrap{max-width:720px;padding:0;margin:0 auto}
+.lf .card,.lf .form-wrap .card,.lf .form-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(14,42,71,.08);overflow:hidden;max-width:none;width:100%}
+.lf .header{background:var(--navy);color:#fff;padding:24px 28px}
+.lf .header h1{font:800 24px Montserrat,sans-serif;color:#fff}
+.lf .header p{color:#A9B8CA;font-family:Inter,sans-serif}
+.lf .body{padding:8px 28px 28px}
+.lf h2.step-title{font:800 20px Montserrat,sans-serif;color:var(--ink);letter-spacing:-.01em;margin:26px 0 14px;padding-top:22px;border-top:1px solid var(--line)}
+.lf .lf-first h2.step-title,.lf #step-0 h2.step-title{border-top:0;padding-top:0}
+.lf .step-hint{font-family:Inter,sans-serif;color:var(--muted);font-size:14px}
+.lf label.field-label,.lf .field-label,.lf .fl,.lf .form-group label,.lf .form-row label{display:block;font:700 13px Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.lf input[type=text],.lf input[type=email],.lf input[type=tel],.lf input[type=date],.lf input[type=time],.lf input[type=number],.lf select,.lf textarea,.lf .field-select{border:1.5px solid var(--line);border-radius:8px;font:500 15px Inter,sans-serif;color:var(--ink);background:#fff}
+.lf input:focus,.lf select:focus,.lf textarea:focus{outline:none;border-color:var(--navy)}
+.lf .chip,.lf .timeslot-btn,.lf .fit-chip{border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:600 14px Inter,sans-serif}
+.lf .chip:hover,.lf .timeslot-btn:hover{border-color:#B9C3CF}
+.lf .chip.active,.lf .timeslot-btn.active{border-color:var(--navy);background:#EEF3F8;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.lf .contact-toggle,.lf .duration-toggle{border:0;background:var(--mist);padding:5px;border-radius:10px;gap:6px}
+.lf .contact-tab,.lf .duration-tab{border:0;border-radius:7px;background:transparent;color:var(--muted);font:700 14px Montserrat,sans-serif;text-transform:none;letter-spacing:0}
+.lf .contact-tab.active,.lf .duration-tab.active{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(14,42,71,.12)}
+.lf .size-row,.lf .equip-row{border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.lf .size-row.active,.lf .equip-row.active{border-color:var(--navy);background:#F7FAFD}
+.lf .size-name,.lf .equip-name{font:700 15px Montserrat,sans-serif;color:var(--ink)}
+.lf .size-price,.lf .equip-sub{font-family:Inter,sans-serif;color:var(--muted)}
+.lf .size-counter,.lf .equip-counter{border:0;gap:8px}
+.lf .size-btn,.lf .equip-btn{width:34px;height:34px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font:700 18px Montserrat,sans-serif}
+.lf .size-btn:hover,.lf .equip-btn:hover{border-color:var(--navy);background:#fff;color:var(--navy)}
+.lf .size-val,.lf .equip-val{font:800 16px Montserrat,sans-serif;color:var(--ink);border:0;background:transparent}
+.lf .toggle-row{border:1.5px solid var(--amber) !important;border-radius:10px;background:#fff}
+.lf .toggle-row.active{background:#FFF9EA}
+.lf .toggle-check{color:var(--amber-ink)}
+.lf .upload-zone{border:1.5px dashed #B9C3CF;border-radius:10px;background:#fff}
+.lf .upload-zone.has-files{border-color:var(--navy)}
+.lf .preview-item img{border:1.5px solid var(--line);border-radius:6px}
+.lf .preview-remove{background:var(--navy);border-radius:50%}
+.lf .callback-info{border-left:3px solid var(--amber);background:#FFF9EA;border-radius:6px}
+.lf .nav{background:#FBFCFD;border-top:1px solid var(--line);padding:18px 28px}
+.lf .next-btn,.lf .submit-btn{background:var(--amber);color:var(--navy);border:0;border-radius:8px;font:700 15px Montserrat,sans-serif;letter-spacing:0;text-transform:none;padding:14px 26px;box-shadow:none}
+.lf .next-btn:hover:not(:disabled),.lf .submit-btn:hover:not(:disabled){background:#FFBA1A;color:var(--navy);transform:none;box-shadow:none}
+.lf .next-btn:disabled,.lf .submit-btn:disabled{opacity:.45}
+.lf .back-btn,.lf .restart-btn,.lf .btn-back{background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:8px;font:700 15px Montserrat,sans-serif;letter-spacing:0;text-transform:none;box-shadow:none}
+.lf .quote-bar,.lf .summary-bar{background:var(--navy);color:#C9D5E3;border-top:0}
+.lf .quote-label{color:var(--amber);font:700 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.lf .quote-amount{font:800 30px Montserrat,sans-serif;color:#fff}
+.lf .quote-note,.lf .quote-breakdown{color:#C9D5E3}
+.lf .success-icon{background:var(--amber);color:var(--navy);border-radius:50%}
+.lf .success h2,.lf .success-title{font:800 24px Montserrat,sans-serif;color:var(--ink)}
+.lf .progress{background:#fff;border-bottom:1px solid var(--line)}
+.lf .prog-dot{background:var(--line);color:var(--muted);border:0;font-family:Montserrat,sans-serif}
+.lf .prog-dot.active{background:var(--navy);color:var(--amber)}
+.lf .prog-dot.done{background:var(--amber);color:var(--navy)}
+.lf .prog-label{font-family:Inter,sans-serif;color:var(--muted)}
+.lf .prog-label.active{color:var(--navy)}
 
-    /* ── FOOTER ── */
-    footer {
-      background: var(--night);
-      border-top: 1px solid rgba(255,255,255,0.07);
-      padding: 2rem 1.5rem;
-      text-align: center;
-      color: var(--gray);
-      font-size: 0.85rem;
-    }
+/* FAQ block on the quote page */
+.lf .amsfaq{background:#fff;padding:88px 32px}
+.lf .amsfaq-eyebrow{font:700 12px Montserrat,sans-serif;letter-spacing:.14em;color:var(--amber-ink);border:0;padding:0;background:none}
+.lf .amsfaq-title{font:800 38px Montserrat,sans-serif;color:var(--ink);letter-spacing:-.01em;line-height:1.12}
+.lf .amsfaq-sub{color:var(--muted)}
+.lf .amsfaq-item{border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:none}
+.lf .amsfaq-item[open]{border-color:var(--navy)}
+.lf .amsfaq-num{font:800 15px Montserrat,sans-serif;color:var(--amber-ink)}
+.lf .amsfaq-q{font:700 16px Montserrat,sans-serif;color:var(--ink);letter-spacing:0}
+.lf .amsfaq-icon{border-color:var(--line);border-radius:6px}
+.lf .amsfaq-cta{background:var(--navy);border:0;border-radius:14px;box-shadow:none}
+.lf .amsfaq-cta h3{font:800 22px Montserrat,sans-serif;color:#fff}
+.lf .amsfaq-btn{border-radius:8px;font:700 14px Montserrat,sans-serif;text-transform:none;letter-spacing:0;box-shadow:none}
 
-    footer a { color: var(--blue); text-decoration: none; }
+/* Movie night booking card */
+.lf .form-card{padding:28px}
+.lf .form-section-label{font:700 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-ink)}
+.lf .form-divider{border:0;border-top:1px solid var(--line)}
+.lf .optional{color:var(--muted);font-weight:500}
+.lf .form-note{color:var(--muted)}
+.lf.lf-movie .submit-btn{width:100%}
+@media (max-width: 640px){
+  .lf .body{padding:6px 18px 22px}
+  .lf .header{padding:20px 18px}
+  .lf .nav{padding:14px 18px}
+  .lf .form-card{padding:20px 18px}
+  .lf .amsfaq{padding:56px 16px}
+  .lf .amsfaq-title{font-size:28px}
+}
 
-    /* ── RESPONSIVE ── */
-    @media (max-width: 600px) {
-      .nav-links { display: none; }
-      .form-row { grid-template-columns: 1fr; }
-      .form-card { padding: 1.75rem 1.25rem; }
-      nav { padding: 0.85rem 1.25rem; }
-    }
-  </style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-10895429405"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'AW-10895429405');
-</script>
+/* AV rental: restore the intended one-step-at-a-time wizard (a stray "." in the old stylesheet broke this rule) */
+.lf.lf-rental .step{display:none}
+.lf.lf-rental .step.visible{display:block}
+.lf.lf-rental h2.step-title{border-top:0;padding-top:0;margin-top:6px}
+
+/* TV visualizer: light theme */
+.lf-viz .viz-controls{background:#fff;border:1px solid var(--line);border-radius:14px;top:96px;color:var(--body)}
+.lf-viz .controls-title{font:800 20px Montserrat,sans-serif;color:var(--ink);letter-spacing:-.01em;border-color:var(--line)}
+.lf-viz .control-label{font:700 12px Montserrat,sans-serif;letter-spacing:.08em;color:var(--ink)}
+.lf-viz .size-btn,.lf-viz .viz-btn{border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:600 13px Inter,sans-serif;text-transform:none;letter-spacing:0}
+.lf-viz .size-btn:hover,.lf-viz .viz-btn:hover{border-color:#B9C3CF;color:var(--ink);background:#fff}
+.lf-viz .size-btn.active,.lf-viz .viz-btn.active{border-color:var(--navy);background:#EEF3F8;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);font-weight:700}
+.lf-viz .height-display{font-family:Montserrat,sans-serif;color:var(--ink)}
+.lf-viz .height-sub,.lf-viz .slider-labels{color:var(--muted)}
+.lf-viz .viz-slider{background:var(--line);height:4px;border-radius:2px}
+.lf-viz .viz-slider::-webkit-slider-thumb{background:var(--navy);border:3px solid #fff;box-shadow:0 0 0 1px var(--navy)}
+.lf-viz .viz-slider::-moz-range-thumb{background:var(--navy);border:3px solid #fff}
+.lf-viz .cta-box{background:var(--navy);border-radius:10px}
+.lf-viz .cta-btn{background:var(--amber);color:var(--navy);border-radius:8px;font:700 14px Montserrat,sans-serif;letter-spacing:0;text-transform:none;text-decoration:none}
+.lf-viz .cta-btn:hover{background:#FFBA1A}
+.lf-viz .viz-scene-wrap{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.lf-viz .ar-bar,.lf-viz .tips-box{background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--body)}
+.lf-viz .ar-btn{background:var(--navy);color:#fff;border-radius:8px;font:700 14px Montserrat,sans-serif;letter-spacing:0;text-transform:none}
+.lf-viz .ar-btn:hover{background:var(--navy-3)}
+.lf-viz .ar-note,.lf-viz .tip{color:var(--body)}
+.lf-viz .tips-title{color:var(--amber-ink);font:700 12px Montserrat,sans-serif;letter-spacing:.12em}
+.lf-viz .tip-dot{background:var(--amber)}
+
+</style>
 </head>
 <body>
-
-  <nav>
-    <a href="index.html" class="nav-logo"><img src="images/ams-mark-white-nav.png" alt="" height="20" style="vertical-align:-4px;margin-right:7px;"/>Augusta <span>Media</span> Solutions</a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="tv-mounting.html">TV Mounting</a></li>
-      <li><a href="av-rental.html">AV Rentals</a></li>
-      <li><a href="outdoor-movie.html">Outdoor Movie</a></li>
-    </ul>
+<div class="topbar"><div class="wrap">
+  <div class="hide-sm">Serving Augusta, Evans, Martinez &amp; Grovetown</div>
+  <div><span class="hide-sm">Call or text · </span><a href="tel:+17063609486"><b>(706) 360-9486</b></a></div>
+</div></div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Augusta Media Solutions home"><img src="images/ams-logo-header.png" alt="Augusta Media Solutions" width="301" height="56"></a>
+  <nav class="links" aria-label="Main">
+    <a href="index.html#services">Services</a>
+    <a href="tv-mounting.html#pricing">Pricing</a>
+    <a href="outdoor-movie.html">Movie Nights</a>
+    <a href="event-av.html">Event AV</a>
+    <a class="btn btn-navy btn-sm" href="tv-mounting.html#quote">Get a Quote</a>
   </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><span></span></button>
+</div>
+<div class="mmenu" id="mmenu" hidden>
+  <a href="tv-mounting.html#quote">TV Mounting Quote</a>
+  <a href="tv-mounting.html#pricing">Pricing</a>
+  <a href="av-rental.html">AV Equipment Rental</a>
+  <a href="outdoor-movie.html">Outdoor Movie Nights</a>
+  <a href="event-av.html">Meeting &amp; Event AV</a>
+  <a href="tv-visualizer.html">TV Placement Visualizer</a>
+  <a href="warranty.html">Warranty</a>
+  <a class="btn btn-amber" href="tel:+17063609486">Call or Text (706) 360-9486</a>
+</div></header>
 
-  <div class="page-wrap">
-
-    <a href="outdoor-movie.html" class="back-link">← Back to Outdoor Movie Night</a>
-
-    <p class="page-eyebrow">Book Your Event</p>
-    <h1 class="page-title">Let's Set Up Your Movie Night</h1>
-    <p class="page-sub">Fill out the form below and we'll get back to you quickly to confirm your date and details.</p>
-
-    <div class="form-card">
+<main>
+<div class="phero solo" style="background:#0A1626"><div class="wrap">
+    <div>
+      <a class="crumb" href="outdoor-movie.html">← Back to Outdoor Movie Night</a>
+      <div class="eyebrow">Book your event</div>
+      <h1>Let's set up your <em>movie night.</em></h1>
+      <p class="lead">Fill out the form below and we'll get back to you quickly to confirm your date and details.</p>
+    </div>
+  </div></div>
+  <div class="fzone"><div class="wrap">
+<div class="lf lf-movie">
+<div class="form-card">
 
       <!-- SUCCESS STATE -->
       <div class="success-state" id="successState">
@@ -428,13 +442,7 @@
 
       </form>
     </div>
-  </div>
-
-  <footer>
-    <p>© 2026 Augusta Media Solutions · Augusta, GA · <a href="index.html">Home</a> · <a href="tv-mounting.html">TV Mounting</a> · <a href="av-rental.html">AV Rentals</a> · <a href="privacy-policy.html">Privacy Policy</a></p>
-  </footer>
-
-  <script>
+<script>
     const FORMSPREE_URL = 'https://formspree.io/f/mgoddwpg';
     const ZAPIER_URL = 'https://hooks.zapier.com/hooks/catch/16975592/6UfzIJfyrRGIHXkG/';
 
@@ -507,31 +515,30 @@
       }
     });
   </script>
+</div>
+  </div></div>
+</main>
+<footer><div class="wrap">
+  <div class="ftop">
+    <div><div class="flogo"><img src="images/ams-logo-footer.png" alt="Augusta Media Solutions, Residential &amp; Commercial AV Solutions" width="900" height="168"></div><p>Augusta Media Solutions LLC<br><a href="tel:+17063609486">(706) 360-9486</a><br><a href="mailto:shawn@augustamediasolutions.com">shawn@augustamediasolutions.com</a></p></div>
+    <div><h4>Services</h4><ul><li><a href="tv-mounting.html">TV Mounting</a></li><li><a href="tv-mounting.html">Cable Management</a></li><li><a href="outdoor-movie.html">Outdoor Movie Nights</a></li><li><a href="av-rental.html">AV Rental</a></li><li><a href="event-av.html">Meeting &amp; Event AV</a></li><li><a href="tv-visualizer.html">TV Placement Visualizer</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="tv-mounting.html#pricing">Pricing</a></li><li><a href="warranty.html">Warranty</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="https://g.page/r/CWi66aTy6S-EEBE/review" target="_blank" rel="noopener">Leave a Google Review</a></li><li><a href="https://www.facebook.com/augustamediasolutions/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+  </div>
+  <div class="fbot"><div>© 2026 Augusta Media Solutions LLC</div><div>Insured · Augusta, GA &amp; surrounding areas</div></div>
+</div></footer>
+<div class="callbar"><a class="btn btn-navy" href="tel:+17063609486">Call or Text</a><a class="btn btn-amber" href="tv-mounting.html#quote">Get a Quote</a></div>
+<script>
+(function(){
+  var b = document.getElementById('burger'), m = document.getElementById('mmenu');
+  if (!b || !m) return;
+  b.addEventListener('click', function(){
+    var open = m.hidden; m.hidden = !open;
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  m.addEventListener('click', function(e){ if (e.target.closest('a')) { m.hidden = true; b.setAttribute('aria-expanded','false'); } });
+})();
+</script>
 
-
-<!-- Call / text button -->
-<a class="ams-call" href="tel:+17063609486" aria-label="Call or text Augusta Media Solutions at (706) 360-9486">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
-  <span class="ams-call-num">(706) 360-9486</span>
-</a>
-<style>
-  .ams-call {
-    position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 999;
-    display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px;
-    background: #3791CB; color: #fff; text-decoration: none; border: 2px solid #fff;
-    font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.02em;
-    box-shadow: 4px 4px 0 #1a1a1a; transition: transform .15s, box-shadow .15s;
-  }
-  .ams-call:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 #1a1a1a; }
-  .ams-call:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 2px; }
-  @media (max-width: 640px) {
-    .ams-call { left: 0; right: 0; bottom: 0; justify-content: center; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-      border: none; border-top: 2px solid #fff; box-shadow: 0 -4px 16px rgba(0,0,0,0.18); font-size: 16px; }
-    .ams-call:hover { transform: none; box-shadow: 0 -4px 16px rgba(0,0,0,0.18); }
-    .ams-call-num::before { content: 'Call or Text '; font-weight: 500; }
-    body { padding-bottom: calc(46px + env(safe-area-inset-bottom, 0px)) !important; }
-  }
-  @media print { .ams-call { display: none; } }
-</style>
 </body>
 </html>
