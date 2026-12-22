@@ -23,12 +23,12 @@
   gtag('js', new Date());
   gtag('config', 'AW-10895429405');
 </script>
-<link rel="stylesheet" href="css/site.css?v=67650a17"/>
+<link rel="stylesheet" href="css/site.css?v=5861c853"/>
 </head>
 <body>
 <div class="topbar"><div class="wrap">
   <div class="hide-sm">Serving Augusta, Evans, Martinez &amp; Grovetown</div>
-  <div><span class="hide-sm">Call or text · </span><a href="tel:+17063609486"><b>(706) 360-9486</b></a></div>
+  <div><a href="tel:+17063609486"><b>(706) 360-9486</b></a><span class="tsep">·</span><a href="sms:+17063609486">Text us</a></div>
 </div></div>
 <header class="nav"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Augusta Media Solutions home"><img src="images/ams-logo-header.png" alt="Augusta Media Solutions" width="301" height="56"></a>
@@ -49,7 +49,8 @@
   <a href="event-av.html">Meeting &amp; Event AV</a>
   <a href="tv-visualizer.html">TV Placement Visualizer</a>
   <a href="warranty.html">Warranty</a>
-  <a class="btn btn-amber" href="tel:+17063609486">Call or Text (706) 360-9486</a>
+  <a class="btn btn-amber" href="tel:+17063609486">Call (706) 360-9486</a>
+  <a class="btn btn-outline-navy" href="sms:+17063609486">Text Us</a>
 </div></header>
 
 <main>
@@ -92,13 +93,13 @@
 </main>
 <footer><div class="wrap">
   <div class="ftop">
-    <div><div class="flogo"><img src="images/ams-logo-footer.png" alt="Augusta Media Solutions, Residential &amp; Commercial AV Solutions" width="900" height="168"></div><p>Augusta Media Solutions LLC<br><a href="tel:+17063609486">(706) 360-9486</a><br><a href="mailto:shawn@augustamediasolutions.com">shawn@augustamediasolutions.com</a></p></div>
+    <div><div class="flogo"><img src="images/ams-logo-footer.png" alt="Augusta Media Solutions, Residential &amp; Commercial AV Solutions" width="900" height="168"></div><p>Augusta Media Solutions LLC<br><a href="tel:+17063609486">(706) 360-9486</a> · <a href="sms:+17063609486">Text us</a><br><a href="mailto:shawn@augustamediasolutions.com">shawn@augustamediasolutions.com</a></p></div>
     <div><h4>Services</h4><ul><li><a href="tv-mounting.html">TV Mounting</a></li><li><a href="tv-mounting.html">Cable Management</a></li><li><a href="outdoor-movie.html">Outdoor Movie Nights</a></li><li><a href="av-rental.html">AV Rental</a></li><li><a href="event-av.html">Meeting &amp; Event AV</a></li><li><a href="tv-visualizer.html">TV Placement Visualizer</a></li></ul></div>
     <div><h4>Company</h4><ul><li><a href="tv-mounting.html#pricing">Pricing</a></li><li><a href="warranty.html">Warranty</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="https://g.page/r/CWi66aTy6S-EEBE/review" target="_blank" rel="noopener">Leave a Google Review</a></li><li><a href="https://www.facebook.com/augustamediasolutions/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
   </div>
-  <div class="fbot"><div>© 2026 Augusta Media Solutions LLC</div><div>Insured · Augusta, GA &amp; surrounding areas</div></div>
+  <div class="fbot"><div>© <span id="yr">2026</span> Augusta Media Solutions LLC</div><div>Insured · Augusta, GA &amp; surrounding areas</div></div>
 </div></footer>
-<div class="callbar"><a class="btn btn-navy" href="tel:+17063609486">Call or Text</a><a class="btn btn-amber" href="tv-mounting.html#quote">Get a Quote</a></div>
+<div class="callbar"><a class="btn btn-navy" href="tel:+17063609486">Call</a><a class="btn btn-outline-navy" href="sms:+17063609486">Text</a><a class="btn btn-amber" href="tv-mounting.html#quote">Get a Quote</a></div>
 <script>
 (function(){
   var b = document.getElementById('burger'), m = document.getElementById('mmenu');
@@ -108,7 +109,23 @@
     b.setAttribute('aria-expanded', open ? 'true' : 'false');
     b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
+  var y = document.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
   m.addEventListener('click', function(e){ if (e.target.closest('a')) { m.hidden = true; b.setAttribute('aria-expanded','false'); } });
+})();
+</script>
+<!-- Call & text tap tracking (Google Ads conversion). Replace PHONE_LABEL below with the label from Google Ads. -->
+<script>
+(function () {
+  var PHONE_LABEL = 'eBGzCOul78sdEJ2erMso';
+  var sent = {};
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="tel:"], a[href^="sms:"]') : null;
+    if (!a || typeof gtag !== 'function' || PHONE_LABEL === 'REPLACE_WITH_LABEL') return;
+    var kind = a.getAttribute('href').indexOf('sms:') === 0 ? 'text' : 'call';
+    if (sent[kind]) return; // count once per page view per type
+    sent[kind] = true;
+    gtag('event', 'conversion', { send_to: 'AW-10895429405/' + PHONE_LABEL });
+  }, true);
 })();
 </script>
 

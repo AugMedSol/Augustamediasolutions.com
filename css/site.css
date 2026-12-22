@@ -234,3 +234,8 @@
   @media (max-width: 640px){ header.nav .logo img{height:36px} }
   .fzone{background:var(--mist);padding:48px 32px 72px}
   @media (max-width: 640px){ .fzone{padding:20px 12px 40px} }
+  .topbar .tsep{margin:0 8px;opacity:.5}
+  .topbar a{color:inherit}
+  .topbar a b{color:var(--amber)}
+  .callbar .btn-outline-navy{background:#fff}
+  .mmenu a.btn.btn-outline-navy{border:2px solid var(--navy);margin-top:8px}

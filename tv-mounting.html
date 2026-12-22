@@ -32,7 +32,7 @@
   gtag('js', new Date());
   gtag('config', 'AW-10895429405');
 </script>
-<link rel="stylesheet" href="css/site.css?v=67650a17"/>
+<link rel="stylesheet" href="css/site.css?v=5861c853"/>
 <style>
 .lf *, .lf *::before, .lf *::after{ box-sizing: border-box; margin: 0; padding: 0; }
 .lf{ --blue: var(--navy); --black: #1a1a1a; --white: #fff; --gray: #f5f4f0; }
@@ -286,6 +286,20 @@
 .lf .amsfaq-cta-actions, .lf .amsfaq-btn{ width: 100%; text-align: center; }}
 @media (prefers-reduced-motion: reduce){.lf .amsfaq-item, .lf .amsfaq-icon::before, .lf .amsfaq-icon::after{ transition: none; }
 .lf .amsfaq-a{ animation: none; }}
+.lf .ams-text{
+    position: fixed; right: 16px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 999;
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px;
+    background: #fff; color: #1a1a1a; text-decoration: none; border: 2px solid #1a1a1a;
+    font-family: Inter, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.02em;
+    box-shadow: 4px 4px 0 #1a1a1a; transition: transform .15s, box-shadow .15s;
+  }
+.lf .ams-text:hover{ transform: translate(-1px,-1px); box-shadow: 5px 5px 0 #1a1a1a; }
+.lf .ams-text:focus-visible{ outline: 3px solid #1a1a1a; outline-offset: 2px; }
+@media (max-width: 640px){.lf .ams-text{ left: 50%; right: 0; bottom: 0; justify-content: center; font-size: 16px;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      border: none; border-top: 2px solid #1a1a1a; border-left: 2px solid #fff; box-shadow: 0 -4px 16px rgba(0,0,0,0.18); }
+.lf .ams-text:hover{ transform: none; box-shadow: 0 -4px 16px rgba(0,0,0,0.18); }}
+@media print{.lf .ams-text{ display: none; }}
 /* ---------- new look for the live forms (their layout and show/hide rules above are unchanged) ---------- */
 .lf{font-family:Inter,system-ui,sans-serif;color:var(--body);--blue:#0E2A47}
 .lf h1,.lf h2,.lf h3,.lf h4{color:inherit}
@@ -404,7 +418,7 @@
 <body>
 <div class="topbar"><div class="wrap">
   <div class="hide-sm">Serving Augusta, Evans, Martinez &amp; Grovetown</div>
-  <div><span class="hide-sm">Call or text · </span><a href="tel:+17063609486"><b>(706) 360-9486</b></a></div>
+  <div><a href="tel:+17063609486"><b>(706) 360-9486</b></a><span class="tsep">·</span><a href="sms:+17063609486">Text us</a></div>
 </div></div>
 <header class="nav"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Augusta Media Solutions home"><img src="images/ams-logo-header.png" alt="Augusta Media Solutions" width="301" height="56"></a>
@@ -425,7 +439,8 @@
   <a href="event-av.html">Meeting &amp; Event AV</a>
   <a href="tv-visualizer.html">TV Placement Visualizer</a>
   <a href="warranty.html">Warranty</a>
-  <a class="btn btn-amber" href="tel:+17063609486">Call or Text (706) 360-9486</a>
+  <a class="btn btn-amber" href="tel:+17063609486">Call (706) 360-9486</a>
+  <a class="btn btn-outline-navy" href="sms:+17063609486">Text Us</a>
 </div></header>
 
 <main>
@@ -488,7 +503,7 @@
         </div>
       </div>
       <div class="size-row">
-        <div class="size-info"><span class="size-name">55"–86"</span><span class="size-price">$250 each</span></div>
+        <div class="size-info"><span class="size-name">55"–86"</span><span class="size-price">$275 each</span></div>
         <div class="size-counter">
           <button class="size-btn" data-size="large" data-dir="dec">−</button>
           <span class="size-val" id="qty-large">0</span>
@@ -988,7 +1003,7 @@
   // ── Pricing ──────────────────────────────────────────────
   const PRICING = {
     baseSmall: 150,   // 50" or less
-    baseLarge: 250,   // 55"–86"
+    baseLarge: 275,   // 55"–86"
     baseXL:    350,   // over 86"
     mantel:    400,   // pull-down / motorized mantel mount, customer-supplied mount
     tilting:   57.50,
@@ -1111,7 +1126,7 @@
     </div>
     <div class="ptable">
       <div class="tier"><div class="size">50" or less</div><div class="amt">$150 <small>labor</small></div><ul><li>Mounted, leveled, and tested</li><li>Lifetime workmanship guarantee</li></ul></div>
-      <div class="tier feat"><span class="pop">Most booked</span><div class="size">55"–86"</div><div class="amt">$250 <small>labor</small></div><ul><li>Two-person lift when the height calls for it</li><li>Lifetime workmanship guarantee</li></ul></div>
+      <div class="tier feat"><span class="pop">Most booked</span><div class="size">55"–86"</div><div class="amt">$275 <small>labor</small></div><ul><li>Two-person lift when the height calls for it</li><li>Lifetime workmanship guarantee</li></ul></div>
       <div class="tier"><div class="size">Over 86"</div><div class="amt">$350 <small>labor</small></div><ul><li>Two-person crew on every job</li><li>Lifetime workmanship guarantee</li></ul></div>
     </div>
     <div class="mantel"><div><b>Pull-down / motorized mantel mount</b><p>TVs up to 86". You supply the mount.</p></div><div class="amt">$400</div></div>
@@ -1136,7 +1151,7 @@
 
       <details class="amsfaq-item">
         <summary><span class="amsfaq-num">01</span><span class="amsfaq-q">How much does TV mounting cost?</span><span class="amsfaq-icon" aria-hidden="true"></span></summary>
-        <div class="amsfaq-a"><p>TV mounting is $150 for TVs 50" or less, $250 for 55"–86", and $350 for TVs over 86". Your final price depends on TV size, wall type, and any add-ons. Request a quote and we'll give you an exact price before any work begins.</p></div>
+        <div class="amsfaq-a"><p>TV mounting is $150 for TVs 50" or less, $275 for 55"–86", and $350 for TVs over 86". Your final price depends on TV size, wall type, and any add-ons. Request a quote and we'll give you an exact price before any work begins.</p></div>
       </details>
 
       <details class="amsfaq-item">
@@ -1213,7 +1228,7 @@
     {
       "@type": "Question",
       "name": "How much does TV mounting cost?",
-      "acceptedAnswer": { "@type": "Answer", "text": "TV mounting is $150 for TVs 50\" or less, $250 for 55\"–86\", and $350 for TVs over 86\". Your final price depends on TV size, wall type, and any add-ons. Request a quote and we'll give you an exact price before any work begins." }
+      "acceptedAnswer": { "@type": "Answer", "text": "TV mounting is $150 for TVs 50\" or less, $275 for 55\"–86\", and $350 for TVs over 86\". Your final price depends on TV size, wall type, and any add-ons. Request a quote and we'll give you an exact price before any work begins." }
     },
     {
       "@type": "Question",
@@ -1280,13 +1295,13 @@
 </main>
 <footer><div class="wrap">
   <div class="ftop">
-    <div><div class="flogo"><img src="images/ams-logo-footer.png" alt="Augusta Media Solutions, Residential &amp; Commercial AV Solutions" width="900" height="168"></div><p>Augusta Media Solutions LLC<br><a href="tel:+17063609486">(706) 360-9486</a><br><a href="mailto:shawn@augustamediasolutions.com">shawn@augustamediasolutions.com</a></p></div>
+    <div><div class="flogo"><img src="images/ams-logo-footer.png" alt="Augusta Media Solutions, Residential &amp; Commercial AV Solutions" width="900" height="168"></div><p>Augusta Media Solutions LLC<br><a href="tel:+17063609486">(706) 360-9486</a> · <a href="sms:+17063609486">Text us</a><br><a href="mailto:shawn@augustamediasolutions.com">shawn@augustamediasolutions.com</a></p></div>
     <div><h4>Services</h4><ul><li><a href="tv-mounting.html">TV Mounting</a></li><li><a href="tv-mounting.html">Cable Management</a></li><li><a href="outdoor-movie.html">Outdoor Movie Nights</a></li><li><a href="av-rental.html">AV Rental</a></li><li><a href="event-av.html">Meeting &amp; Event AV</a></li><li><a href="tv-visualizer.html">TV Placement Visualizer</a></li></ul></div>
     <div><h4>Company</h4><ul><li><a href="tv-mounting.html#pricing">Pricing</a></li><li><a href="warranty.html">Warranty</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="https://g.page/r/CWi66aTy6S-EEBE/review" target="_blank" rel="noopener">Leave a Google Review</a></li><li><a href="https://www.facebook.com/augustamediasolutions/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
   </div>
-  <div class="fbot"><div>© 2026 Augusta Media Solutions LLC</div><div>Insured · Augusta, GA &amp; surrounding areas</div></div>
+  <div class="fbot"><div>© <span id="yr">2026</span> Augusta Media Solutions LLC</div><div>Insured · Augusta, GA &amp; surrounding areas</div></div>
 </div></footer>
-<div class="callbar"><a class="btn btn-navy" href="tel:+17063609486">Call or Text</a><a class="btn btn-amber" href="tv-mounting.html#quote">Get a Quote</a></div>
+<div class="callbar"><a class="btn btn-navy" href="tel:+17063609486">Call</a><a class="btn btn-outline-navy" href="sms:+17063609486">Text</a><a class="btn btn-amber" href="tv-mounting.html#quote">Get a Quote</a></div>
 <script>
 (function(){
   var b = document.getElementById('burger'), m = document.getElementById('mmenu');
@@ -1296,7 +1311,23 @@
     b.setAttribute('aria-expanded', open ? 'true' : 'false');
     b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
+  var y = document.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
   m.addEventListener('click', function(e){ if (e.target.closest('a')) { m.hidden = true; b.setAttribute('aria-expanded','false'); } });
+})();
+</script>
+<!-- Call & text tap tracking (Google Ads conversion). Replace PHONE_LABEL below with the label from Google Ads. -->
+<script>
+(function () {
+  var PHONE_LABEL = 'eBGzCOul78sdEJ2erMso';
+  var sent = {};
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="tel:"], a[href^="sms:"]') : null;
+    if (!a || typeof gtag !== 'function' || PHONE_LABEL === 'REPLACE_WITH_LABEL') return;
+    var kind = a.getAttribute('href').indexOf('sms:') === 0 ? 'text' : 'call';
+    if (sent[kind]) return; // count once per page view per type
+    sent[kind] = true;
+    gtag('event', 'conversion', { send_to: 'AW-10895429405/' + PHONE_LABEL });
+  }, true);
 })();
 </script>
 
