@@ -107,9 +107,10 @@
   .movie img{width:100%;border-radius:12px;display:block;aspect-ratio:16/9;object-fit:cover}
 
   /* recent work */
-  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:40px}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:40px}
   .ph{border-radius:var(--r);background:repeating-linear-gradient(135deg,#EEF1F4 0 12px,#E6EAEF 12px 24px);display:grid;place-items:center;text-align:center;color:var(--muted);font:600 13px Inter,sans-serif;padding:12px;border:1px dashed #C5CDD7}
-  .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);display:block}
+  .gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 0;border-radius:var(--r);display:block}
+  .gallery img.bed{object-position:17% 50%}
 
   /* area + cta */
   .area .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
@@ -132,7 +133,8 @@
     .svc,.hsteps{grid-template-columns:1fr}
     .movie .wrap{padding-top:56px;padding-bottom:56px;gap:28px}
     .movie h2{font-size:28px}
-    .gallery{grid-template-columns:1fr}
+    .gallery{grid-template-columns:1fr 1fr}
+    .gallery .big{grid-column:1/-1;aspect-ratio:4/3}
     .tag{font-size:12px;padding:8px 10px}
     .tag i{width:24px;height:24px}
   }
@@ -281,8 +283,9 @@
       <p>Mounted, leveled, and cleaned up before we leave.</p>
     </div>
     <div class="gallery">
-      <img loading="lazy" class="big" src="images/install-fireplace.jpg" alt="TV mounted above a fireplace mantel">
-      <img loading="lazy" src="images/install-bedroom.jpg" alt="Bedroom TV mounted above a dresser">
+      <img loading="lazy" class="big" src="images/install-stone-fireplace.jpg" alt="Large TV mounted on a stone fireplace above a wood mantel">
+      <img loading="lazy" src="images/install-linear-fireplace.jpg" alt="TV mounted above a linear electric fireplace">
+      <img loading="lazy" class="bed" src="images/install-bedroom.jpg" alt="Bedroom TV mounted above a dresser">
     </div>
     <div class="reviews">
       <div class="rv"><div class="stars">★★★★★</div><p>"Great guy! He was able to figure out a tricky placement and mounted the TV without any issues. He even took the trash with him and wiped down the TV. Would highly recommend."</p><div class="who">Nikol C.<span>Google review</span></div></div>
