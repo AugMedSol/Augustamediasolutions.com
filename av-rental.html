@@ -286,6 +286,11 @@
 .lf-viz .tips-title{color:var(--amber-ink);font:700 12px Montserrat,sans-serif;letter-spacing:.12em}
 .lf-viz .tip-dot{background:var(--amber)}
 
+/* Visualizer phone layout (live Dec 27): pin the preview just under the new sticky header.
+   The live script measures the first <nav>, which in this design is the desktop link row (hidden on phones). */
+@media (max-width: 900px){ .lf-viz #vizCanvas{top:77px !important} }
+@media (max-width: 640px){ .lf-viz #vizCanvas{top:65px !important} }
+
 </style>
 </head>
 <body>
