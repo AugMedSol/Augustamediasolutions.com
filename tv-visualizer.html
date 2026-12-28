@@ -98,6 +98,8 @@ nav {
 .cta-box p { font-size: 13px; color: rgba(255,255,255,0.85); margin-bottom: 12px; font-weight: 300; line-height: 1.5; }
 .cta-btn { display: block; padding: 12px; background: #fff; color: var(--blue); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; transition: all 0.15s; }
 .cta-btn:hover { background: rgba(255,255,255,0.9); }
+.local-cta { margin-top: 0; }
+.local-cta-call { display: block; margin-top: 10px; font-size: 13px; color: #fff; text-decoration: underline; }
 
 .viz-scene-wrap { display: flex; flex-direction: column; gap: 16px; }
 
@@ -132,6 +134,12 @@ footer { background: #1e2a35; padding: 32px 40px; border-top: 2px solid var(--bl
 @media (max-width: 900px) {
   .viz-layout { grid-template-columns: 1fr; }
   .viz-controls { position: static; }
+  /* Phones/tablets: show the room preview first and keep it pinned while the controls scroll under it */
+  .viz-layout { display: flex; flex-direction: column; gap: 16px; }
+  .viz-scene-wrap { display: contents; }
+  #vizCanvas { order: 0; position: -webkit-sticky; position: sticky; top: var(--nav-h, 64px); z-index: 5; box-shadow: 0 8px 18px rgba(0,0,0,0.55); }
+  .viz-controls { order: 1; }
+  .ar-bar, #arContainer, .local-cta, .tips-box { order: 2; }
 }
 @media (max-width: 640px) {
   nav { padding: 0 20px; }
@@ -205,6 +213,12 @@ footer { background: #1e2a35; padding: 32px 40px; border-top: 2px solid var(--bl
       <div class="ar-bar">
         <button class="ar-btn" id="arBtn">📱 View in Your Room (AR)</button>
         <span class="ar-note">Opens your camera on iPhone &amp; Android — see your actual wall with the TV placed on it in real size.</span>
+      </div>
+
+      <div class="cta-box local-cta">
+        <p><strong style="color:#fff;font-weight:700;">In the Augusta area? We'll mount it for you.</strong><br/>From $150 with a lifetime workmanship guarantee. Serving Augusta, Evans, Martinez &amp; Grovetown.</p>
+        <a href="tv-mounting.html" class="cta-btn">Get My Free Quote →</a>
+        <a href="tel:+17063609486" class="local-cta-call">Or call (706) 360-9486</a>
       </div>
 
       <!-- model-viewer for AR - always rendered, shown when button clicked -->
@@ -475,6 +489,9 @@ document.querySelectorAll('.size-btn').forEach(b => {
   });
 });
 
+function setNavH(){ var n=document.querySelector('nav'); if(n) document.documentElement.style.setProperty('--nav-h', n.offsetHeight + 'px'); }
+setNavH();
+window.addEventListener('resize', setNavH);
 window.addEventListener('resize', draw);
 setTimeout(draw, 100);
 </script>
