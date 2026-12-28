@@ -108,17 +108,6 @@ canvas {
   cursor: crosshair;
 }
 
-.ar-bar {
-  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-  background: var(--dark-3); border: 1px solid rgba(55,145,203,0.2); padding: 16px 20px;
-}
-.ar-btn {
-  padding: 12px 24px; background: var(--blue); color: #fff; border: none;
-  font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-  cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; white-space: nowrap;
-}
-.ar-btn:hover { background: #5aaee0; }
-.ar-note { font-size: 12px; color: var(--gray); line-height: 1.5; }
 
 .tips-box { background: var(--dark-3); border: 1px solid rgba(55,145,203,0.15); padding: 20px 24px; }
 .tips-title { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; }
@@ -139,7 +128,7 @@ footer { background: #1e2a35; padding: 32px 40px; border-top: 2px solid var(--bl
   .viz-scene-wrap { display: contents; }
   #vizCanvas { order: 0; position: -webkit-sticky; position: sticky; top: var(--nav-h, 64px); z-index: 5; box-shadow: 0 8px 18px rgba(0,0,0,0.55); }
   .viz-controls { order: 1; }
-  .ar-bar, #arContainer, .local-cta, .tips-box { order: 2; }
+  .local-cta, .tips-box { order: 2; }
 }
 @media (max-width: 640px) {
   nav { padding: 0 20px; }
@@ -147,7 +136,6 @@ footer { background: #1e2a35; padding: 32px 40px; border-top: 2px solid var(--bl
   .main { padding: 24px 16px 60px; }
 }
 </style>
-<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 </head>
 <body>
 
@@ -210,10 +198,6 @@ footer { background: #1e2a35; padding: 32px 40px; border-top: 2px solid var(--bl
     <div class="viz-scene-wrap">
       <canvas id="vizCanvas"></canvas>
 
-      <div class="ar-bar">
-        <button class="ar-btn" id="arBtn">📱 View in Your Room (AR)</button>
-        <span class="ar-note">Opens your camera on iPhone &amp; Android — see your actual wall with the TV placed on it in real size.</span>
-      </div>
 
       <div class="cta-box local-cta">
         <p><strong style="color:#fff;font-weight:700;">In the Augusta area? We'll mount it for you.</strong><br/>From $150 with a lifetime workmanship guarantee. Serving Augusta, Evans, Martinez &amp; Grovetown.</p>
@@ -221,33 +205,6 @@ footer { background: #1e2a35; padding: 32px 40px; border-top: 2px solid var(--bl
         <a href="tel:+17063609486" class="local-cta-call">Or call (706) 360-9486</a>
       </div>
 
-      <!-- model-viewer for AR - always rendered, shown when button clicked -->
-      <div id="arContainer" style="display:none; margin-top:16px;">
-        <model-viewer
-          id="tvModelViewer"
-          src="tv-55-2.glb"
-          ios-src="tv-55-2.usdz?v=2"
-          ar
-          ar-modes="scene-viewer webxr quick-look"
-          ar-placement="wall"
-          camera-controls
-          shadow-intensity="0.5"
-          exposure="1"
-          style="width:100%;height:360px;background:#1a2432;border:1px solid rgba(55,145,203,0.3);"
-          alt="TV AR preview">
-          <button slot="ar-button" style="
-            background:#3791CB;color:#fff;border:none;
-            padding:14px 28px;font-size:14px;font-weight:700;
-            letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;
-            font-family:'DM Sans',sans-serif;
-            position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
-            white-space:nowrap;
-          ">
-            📱 Place on Your Wall
-          </button>
-        </model-viewer>
-        <p style="font-size:12px;color:var(--gray);text-align:center;margin-top:8px;">Tap "Place on Your Wall" to open AR camera on your phone</p>
-      </div>
 
       <div class="tips-box">
         <div class="tips-title">Pro Tips from Our Installers</div>
@@ -468,26 +425,6 @@ document.getElementById('heightSlider').addEventListener('input', e => {
   draw();
 });
 
-// AR button — show model-viewer and let user tap the AR button inside it
-document.getElementById('arBtn').addEventListener('click', () => {
-  const container = document.getElementById('arContainer');
-  const viewer = document.getElementById('tvModelViewer');
-  viewer.src = 'tv-' + state.size + '-2.glb';
-  viewer.iosSrc = 'tv-' + state.size + '-2.usdz?v=2';
-  container.style.display = 'block';
-  container.scrollIntoView({ behavior: 'smooth', block: 'start' });
-});
-
-// Keep AR model in sync with size selection
-document.querySelectorAll('.size-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const viewer = document.getElementById('tvModelViewer');
-    if (viewer && document.getElementById('arContainer').style.display !== 'none') {
-      viewer.src = 'tv-' + b.dataset.size + '-2.glb';
-      viewer.iosSrc = 'tv-' + b.dataset.size + '-2.usdz?v=2';
-    }
-  });
-});
 
 function setNavH(){ var n=document.querySelector('nav'); if(n) document.documentElement.style.setProperty('--nav-h', n.offsetHeight + 'px'); }
 setNavH();
